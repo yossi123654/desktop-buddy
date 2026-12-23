@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+
+# Settings files hold API keys. Only the example is shared.
+.env
+.env.*
+!.env.example
+
+# Personal tool settings and leftovers
+.claude/settings.local.json
+CLAUDE.local.md
+*.log
+.DS_Store
+Thumbs.db

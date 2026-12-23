@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out API keys and anything private, in the text and in screenshots.
+        For a security problem, use **Report a vulnerability** on the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Click the character
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: brain
+    attributes:
+      label: Which brain was in use?
+      options:
+        - Built-in
+        - Groq
+        - Claude
+        - GPT
+        - Not related, or not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Desktop Buddy version
+      description: Shown in Settings › About. Say if you run it from the source.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version, memory and graphics
+      placeholder: Windows 11, 16 GB, Intel Iris Xe
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, or the terminal output with BUDDY_DEBUG=1.

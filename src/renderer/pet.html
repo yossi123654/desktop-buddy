@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:"
+    />
+    <title>Desktop Buddy</title>
+    <link rel="stylesheet" href="pet.css" />
+  </head>
+  <body>
+    <svg
+      id="pet"
+      class="m-idle a-none"
+      viewBox="0 0 140 150"
+      width="140"
+      height="150"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Desktop buddy"
+    >
+      <defs>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop class="c-top" offset="0" stop-color="#86ccfa" />
+          <stop class="c-bottom" offset="1" stop-color="#2384d8" />
+        </linearGradient>
+        <linearGradient id="footGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop class="c-line" offset="0" stop-color="#1b6fb8" />
+          <stop class="c-dark" offset="1" stop-color="#14578f" />
+        </linearGradient>
+      </defs>
+
+      <ellipse class="shadow" cx="70" cy="145" rx="30" ry="4" />
+
+      <g id="char" class="flip">
+        <g class="foot foot-l"><ellipse cx="55" cy="139" rx="11" ry="6" fill="url(#footGrad)" /></g>
+        <g class="foot foot-r"><ellipse cx="85" cy="139" rx="11" ry="6" fill="url(#footGrad)" /></g>
+
+        <g class="bob">
+          <!-- the user's own picture, shown instead of Zuzu when one is chosen -->
+          <image
+            id="custom-img"
+            class="custom-img"
+            x="10"
+            y="22"
+            width="120"
+            height="122"
+            preserveAspectRatio="xMidYMax meet"
+          />
+
+          <g class="antenna">
+            <path class="stalk" d="M70 67 C 70 54, 79 52, 82 42" />
+            <circle class="orb-glow" cx="83" cy="36" r="11" />
+            <circle class="orb" cx="83" cy="36" r="6.5" />
+            <circle class="orb-shine" cx="81" cy="34" r="2" />
+          </g>
+
+          <path
+            class="body"
+            d="M70 64 C 96 64, 108 80, 108 104 C 108 128, 96 139, 70 139 C 44 139, 32 128, 32 104 C 32 80, 44 64, 70 64 Z"
+            fill="url(#bodyGrad)"
+          />
+          <ellipse class="belly" cx="70" cy="118" rx="22" ry="15" />
+          <path class="shine" d="M46 84 C 49 75, 56 70, 64 69" />
+
+          <g class="face">
+            <g class="eye eye-l">
+              <ellipse cx="56" cy="97" rx="9.5" ry="11.5" fill="#ffffff" />
+              <g class="pupil-g">
+                <circle cx="56.5" cy="98" r="5.2" fill="#1f1b3a" />
+                <circle cx="58.5" cy="95.5" r="1.7" fill="#ffffff" />
+              </g>
+            </g>
+            <g class="eye eye-r">
+              <ellipse cx="84" cy="97" rx="9.5" ry="11.5" fill="#ffffff" />
+              <g class="pupil-g">
+                <circle cx="84.5" cy="98" r="5.2" fill="#1f1b3a" />
+                <circle cx="86.5" cy="95.5" r="1.7" fill="#ffffff" />
+              </g>
+            </g>
+
+            <!-- closed eyes, used while asleep -->
+            <g class="lids">
+              <path d="M48 98 Q56 104 64 98" />
+              <path d="M76 98 Q84 104 92 98" />
+            </g>
+            <!-- happy eyes, used for the little hop when it wakes -->
+            <g class="smile-eyes">
+              <path d="M48 100 Q56 91 64 100" />
+              <path d="M76 100 Q84 91 92 100" />
+            </g>
+
+            <ellipse class="cheek" cx="43.5" cy="110" rx="5.5" ry="3.4" />
+            <ellipse class="cheek" cx="96.5" cy="110" rx="5.5" ry="3.4" />
+
+            <path class="mouth mouth-smile" d="M64.5 111 Q70 116.5 75.5 111" />
+            <ellipse class="mouth mouth-open" cx="70" cy="113" rx="4.6" ry="4.2" />
+            <path class="mouth mouth-flat" d="M66 113 L74 113" />
+          </g>
+        </g>
+      </g>
+
+      <!-- sleep -->
+      <g class="aside-shift" aria-hidden="true">
+        <g class="zzz">
+          <text class="z z1" x="34" y="62">z</text>
+          <text class="z z2" x="25" y="47">z</text>
+          <text class="z z3" x="13" y="31">Z</text>
+        </g>
+
+        <!-- needs an answer / has an answer -->
+        <g class="badge badge-ask">
+          <circle cx="34" cy="44" r="13" />
+          <text x="34" y="50.5">?</text>
+        </g>
+        <g class="badge badge-done">
+          <circle cx="34" cy="44" r="13" />
+          <text x="34" y="50.5">!</text>
+        </g>
+      </g>
+
+      <!-- thinking -->
+      <g class="aside-mirror" aria-hidden="true">
+        <g class="dots">
+          <circle class="dot d1" cx="30" cy="50" r="3.4" />
+          <circle class="dot d2" cx="42" cy="42" r="4" />
+          <circle class="dot d3" cx="56" cy="37" r="4.6" />
+        </g>
+      </g>
+    </svg>
+
+    <script type="module" src="pet.js"></script>
+  </body>
+</html>

@@ -1,0 +1,563 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Defaults live on the element selector on purpose: the state classes below
+   (.a-listening, .m-sleep, …) must be able to override them. */
+svg {
+  display: block;
+  --facing: 1;
+  --ex: 0;
+  --ey: 0;
+  --orb: #67e8f9;
+}
+
+#char {
+  cursor: pointer;
+}
+
+/* ---------- static look ---------- */
+
+.shadow {
+  fill: rgba(0, 0, 0, 0.22);
+}
+.stalk {
+  fill: none;
+  stroke: var(--c-line);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.orb {
+  fill: var(--orb);
+  transition: fill 0.25s;
+}
+.orb-glow {
+  fill: var(--orb);
+  opacity: 0.35;
+  filter: blur(3px);
+  transition: fill 0.25s;
+}
+.orb-shine {
+  fill: rgba(255, 255, 255, 0.85);
+}
+.belly {
+  fill: rgba(255, 255, 255, 0.16);
+}
+.shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.cheek {
+  fill: #ff9ecb;
+  opacity: 0.55;
+}
+.mouth-smile,
+.mouth-flat,
+.lids path,
+.smile-eyes path {
+  fill: none;
+  stroke: #1f1b3a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.mouth-open {
+  fill: #1f1b3a;
+}
+.mouth-open,
+.mouth-flat,
+.lids,
+.smile-eyes,
+.zzz,
+.dots,
+.badge {
+  display: none;
+}
+
+/* ---------- always-on motion ---------- */
+
+.flip {
+  transform-origin: 70px 75px;
+  transform: scaleX(var(--facing));
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Things that float beside the head sit on the side away from the antenna,
+   so they swap sides when the character turns around. */
+.aside-shift {
+  transform: translateX(calc((1 - var(--facing)) * 36px));
+}
+.aside-mirror {
+  transform-origin: 70px 75px;
+  transform: scaleX(var(--facing));
+}
+
+.bob {
+  transform-origin: 70px 144px;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.018, 0.972);
+  }
+}
+
+.antenna {
+  transform-origin: 70px 67px;
+  animation: sway 3.2s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.orb-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 2.6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.1);
+  }
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+.eye-r {
+  animation-delay: 0.04s;
+}
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.pupil-g {
+  transform: translate(calc(var(--ex) * 3.2px), calc(var(--ey) * 3.4px));
+  transition: transform 0.14s ease-out;
+}
+
+.face {
+  transition: transform 0.25s ease-out;
+}
+
+/* ---------- walking ---------- */
+
+.m-walk .bob {
+  animation: walk-bob 0.38s ease-in-out infinite;
+}
+@keyframes walk-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2.5deg);
+  }
+}
+.m-walk .foot {
+  animation: step 0.38s ease-in-out infinite;
+}
+.m-walk .foot-r {
+  animation-delay: -0.19s;
+}
+@keyframes step {
+  0%,
+  100% {
+    transform: translate(-3px, 0);
+  }
+  50% {
+    transform: translate(4px, -5px);
+  }
+}
+.m-walk .face {
+  transform: translateX(6px);
+}
+.m-walk .pupil-g {
+  transform: translate(3px, 0.5px);
+}
+
+/* ---------- sleeping ---------- */
+
+.m-sleep {
+  --orb: #94a3b8;
+}
+.m-sleep .bob {
+  animation: sleep-breathe 4.4s ease-in-out infinite;
+}
+@keyframes sleep-breathe {
+  0%,
+  100% {
+    transform: scale(1.02, 0.94);
+  }
+  50% {
+    transform: scale(1.05, 0.9);
+  }
+}
+.m-sleep .antenna {
+  animation: none;
+  transform: rotate(38deg);
+}
+.m-sleep .orb-glow {
+  animation: none;
+  opacity: 0.12;
+}
+.m-sleep .eye,
+.m-sleep .mouth-smile {
+  display: none;
+}
+.m-sleep .lids,
+.m-sleep .mouth-flat,
+.m-sleep .zzz {
+  display: block;
+}
+.z {
+  font: 700 15px 'Segoe UI', system-ui, sans-serif;
+  fill: var(--c-pale);
+  stroke: var(--c-dark);
+  stroke-width: 0.6;
+  paint-order: stroke;
+  opacity: 0;
+  animation: zfloat 3.3s ease-in-out infinite;
+}
+.z2 {
+  font-size: 18px;
+  animation-delay: 1.1s;
+}
+.z3 {
+  font-size: 22px;
+  animation-delay: 2.2s;
+}
+@keyframes zfloat {
+  0% {
+    opacity: 0;
+    transform: translate(-4px, 8px);
+  }
+  30%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5px, -10px);
+  }
+}
+
+/* ---------- being carried and dropped ---------- */
+
+.m-drag .bob,
+.m-fall .bob {
+  transform-origin: 70px 66px;
+  animation: dangle 0.55s ease-in-out infinite alternate;
+}
+.m-fall .bob {
+  animation: none;
+  transform: scale(0.94, 1.07);
+}
+@keyframes dangle {
+  from {
+    transform: rotate(-7deg) scale(0.96, 1.05);
+  }
+  to {
+    transform: rotate(7deg) scale(0.96, 1.05);
+  }
+}
+.m-drag .foot,
+.m-fall .foot {
+  transform: translateY(5px);
+}
+.m-drag .eye,
+.m-fall .eye {
+  animation: none;
+  transform: scale(1.12);
+}
+.m-drag .mouth-smile,
+.m-fall .mouth-smile {
+  display: none;
+}
+.m-drag .mouth-open,
+.m-fall .mouth-open {
+  display: block;
+}
+.m-drag .shadow,
+.m-fall .shadow {
+  display: none;
+}
+.m-drag #char {
+  cursor: grabbing;
+}
+
+.cue-land .bob {
+  animation: squash 0.32s ease-out;
+}
+@keyframes squash {
+  0% {
+    transform: scale(1.22, 0.72);
+  }
+  55% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.cue-hop .bob {
+  animation: hop 0.5s ease-out;
+}
+@keyframes hop {
+  0% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  40% {
+    transform: translateY(-16px) scale(0.96, 1.06);
+  }
+  75% {
+    transform: translateY(0) scale(1.06, 0.93);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+.cue-hop .eye {
+  display: none;
+}
+.cue-hop .smile-eyes {
+  display: block;
+}
+
+/* ---------- activity: what its mind is doing ---------- */
+
+.a-listening {
+  --orb: #4ade80;
+}
+.a-listening .orb-glow {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.a-listening .antenna {
+  animation: none;
+  transform: rotate(-8deg);
+}
+
+.a-thinking {
+  --orb: #fbbf24;
+}
+.a-thinking .orb-glow {
+  animation: pulse 0.6s ease-in-out infinite;
+}
+.a-thinking .pupil-g {
+  transform: translate(-2.2px, -3.6px);
+}
+.a-thinking .dots {
+  display: block;
+}
+.dot {
+  fill: #ffffff;
+  stroke: var(--c-bottom);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot 1.05s ease-in-out infinite;
+}
+.d2 {
+  animation-delay: 0.15s;
+}
+.d3 {
+  animation-delay: 0.3s;
+}
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.a-talking {
+  --orb: #f472b6;
+}
+.a-talking .mouth-smile {
+  display: none;
+}
+.a-talking .mouth-open {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: talk 0.26s ease-in-out infinite alternate;
+}
+@keyframes talk {
+  from {
+    transform: scale(0.75, 0.3);
+  }
+  to {
+    transform: scale(1.05, 1);
+  }
+}
+
+.a-asking {
+  --orb: #fb923c;
+}
+.a-asking .orb-glow {
+  animation: pulse 0.5s ease-in-out infinite;
+}
+.a-asking .badge-ask,
+.a-done .badge-done {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: badge 0.9s ease-in-out infinite;
+}
+.a-done {
+  --orb: #4ade80;
+}
+.badge circle {
+  fill: #ffffff;
+  stroke: var(--c-bottom);
+  stroke-width: 2.5;
+}
+.badge text {
+  font: 800 19px 'Segoe UI', system-ui, sans-serif;
+  fill: var(--c-bottom);
+  text-anchor: middle;
+}
+@keyframes badge {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .antenna,
+  .orb-glow,
+  .foot {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- the user's own picture instead of Zuzu ---------- */
+
+.custom-img {
+  display: none;
+}
+.custom .custom-img {
+  display: inline;
+}
+.custom .foot,
+.custom .antenna,
+.custom .body,
+.custom .belly,
+.custom .shine,
+.custom .face {
+  display: none;
+}
+
+/* ---------- colour themes (Zuzu's colours; chosen from the right-click menu) ---------- */
+
+svg {
+  --c-top: #86ccfa;
+  --c-bottom: #2384d8;
+  --c-line: #1b6fb8;
+  --c-dark: #14578f;
+  --c-pale: #c4e6fc;
+}
+.theme-purple {
+  --c-top: #a596ff;
+  --c-bottom: #5b46e0;
+  --c-line: #4a38c9;
+  --c-dark: #372a9e;
+  --c-pale: #c7bfff;
+}
+.theme-mint {
+  --c-top: #86e8c4;
+  --c-bottom: #1fa97f;
+  --c-line: #0f8a6a;
+  --c-dark: #0b6b52;
+  --c-pale: #c8f5e5;
+}
+.theme-sunset {
+  --c-top: #ffc08a;
+  --c-bottom: #f0702a;
+  --c-line: #c2410c;
+  --c-dark: #9a3412;
+  --c-pale: #ffe0c4;
+}
+.theme-bubblegum {
+  --c-top: #ffb8dc;
+  --c-bottom: #e0498f;
+  --c-line: #be185d;
+  --c-dark: #9d174d;
+  --c-pale: #ffd6ea;
+}
+.theme-sunny {
+  --c-top: #fde68a;
+  --c-bottom: #e5a90c;
+  --c-line: #b7791f;
+  --c-dark: #92600e;
+  --c-pale: #fff3c4;
+}
+.c-top {
+  stop-color: var(--c-top);
+}
+.c-bottom {
+  stop-color: var(--c-bottom);
+}
+.c-line {
+  stop-color: var(--c-line);
+}
+.c-dark {
+  stop-color: var(--c-dark);
+}

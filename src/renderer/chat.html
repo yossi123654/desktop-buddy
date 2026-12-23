@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:"
+    />
+    <title>Desktop Buddy chat</title>
+    <link rel="stylesheet" href="chat.css" />
+  </head>
+  <body>
+    <div id="bubble" class="bubble">
+      <header>
+        <div class="who">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="name" class="name">Buddy</span>
+          <span id="hint" class="hint"></span>
+        </div>
+        <div class="actions">
+          <button id="btn-voice" class="icon" type="button" title="Read replies aloud" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="fill" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" />
+              <path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+              <path class="off" d="M16 9.5l5 5M21 9.5l-5 5" />
+            </svg>
+          </button>
+          <button id="btn-new" class="icon" type="button" title="New chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+          <button id="btn-settings" class="icon" type="button" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+            </svg>
+          </button>
+          <button id="btn-close" class="icon" type="button" title="Hide (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="log" aria-live="polite"></main>
+
+      <div id="note" class="note" hidden></div>
+
+      <!-- the copied text, after the hotkey for it; filled in by chat.ts -->
+      <div id="clip" class="clip" hidden></div>
+
+      <footer>
+        <textarea id="input" rows="1" dir="auto" placeholder="Ask me anything…" spellcheck="true"></textarea>
+        <button id="btn-mic" class="round" type="button" title="Speak">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect class="fill" x="9" y="3.5" width="6" height="11" rx="3" />
+            <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+          </svg>
+        </button>
+        <button id="btn-send" class="round primary" type="button" title="Send">
+          <svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="7" y="7" width="10" height="10" rx="2" /></svg>
+        </button>
+      </footer>
+    </div>
+    <div id="tail" aria-hidden="true"></div>
+
+    <script type="module" src="chat.js"></script>
+  </body>
+</html>

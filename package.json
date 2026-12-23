@@ -1,0 +1,97 @@
+{
+  "name": "desktop-buddy",
+  "version": "0.3.0",
+  "description": "A small animated AI companion that lives on your desktop: click it, ask it anything, and let it do things on your PC.",
+  "main": "dist/main/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Desktop Buddy contributors",
+  "homepage": "https://github.com/yossi123654/desktop-buddy#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yossi123654/desktop-buddy.git"
+  },
+  "bugs": "https://github.com/yossi123654/desktop-buddy/issues",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.js",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "pack": "npm run build && electron-builder --win --dir",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "openai": "^7.74.0"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "kokoro-js": "^1.2.1",
+    "node-llama-cpp": "^3.22.4"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "kokoro-js": {
+      "@huggingface/transformers": "$@huggingface/transformers"
+    }
+  },
+  "build": {
+    "appId": "local.desktop-buddy",
+    "productName": "Desktop Buddy",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      ".env.example",
+      "!**/*.map",
+      "!**/*.d.ts",
+      "!**/node_modules/@types/**",
+      "!**/node_modules/onnxruntime-node/bin/napi-v*/{darwin,linux}/**",
+      "!**/node_modules/onnxruntime-node/bin/napi-v*/win32/arm64/**",
+      "!**/node_modules/onnxruntime-web/**",
+      "!**/node_modules/@node-llama-cpp/win-x64-cuda/**",
+      "!**/node_modules/@node-llama-cpp/win-x64-cuda-ext/**",
+      "!**/node_modules/@node-llama-cpp/win-arm64/**",
+      "!**/node_modules/@node-llama-cpp/{linux,mac}-*/**",
+      "!**/node_modules/node-llama-cpp/llama/gitRelease.bundle"
+    ],
+    "asarUnpack": [
+      "**/node_modules/onnxruntime-node/bin/**",
+      "**/node_modules/sharp/**",
+      "**/node_modules/@img/**",
+      "**/node_modules/@node-llama-cpp/**"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Desktop Buddy",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    }
+  }
+}
