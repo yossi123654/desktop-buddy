@@ -2,13 +2,20 @@
 
 [![Build](https://github.com/yossi123654/desktop-buddy/actions/workflows/build.yml/badge.svg)](https://github.com/yossi123654/desktop-buddy/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<img src="assets/icon.svg" width="120" alt="Zuzu, the Desktop Buddy character">
+<p>
+  <img src="assets/icon.svg" width="120" alt="Zuzu, the Desktop Buddy character">
+  <img src="docs/zuzu.svg" width="320" alt="Zuzu walking back and forth, stopping to hop">
+</p>
 
 A small animated character that lives on your Windows desktop. Click it (or press a hotkey), ask it anything by typing or speaking, and it can do things on your PC: run commands, open apps and pages, read and write files, and (with Claude or GPT) look at your screen and search the web. It asks before it acts.
 
 It thinks with a free brain that runs on your own computer, or with Groq, Claude or GPT if you choose one of those in Settings.
 
 This is a first working version, built to be read and extended. It is open source, and [contributions are welcome](CONTRIBUTING.md).
+
+<p align="center">
+  <img src="docs/screenshot.png" width="400" alt="Zuzu, a small blue character, under its chat bubble. It has set a reminder and answered a question about French.">
+</p>
 
 ## Start it
 
@@ -217,6 +224,12 @@ The character is the SVG in `src/renderer/pet.html`. Its states are CSS classes 
 
 - Clicking and typing inside other apps.
 - A signed installer and automatic updates. For a new version, build the installer again and run it; it replaces the old one and keeps your data.
+
+## Buy me a beer
+
+Desktop Buddy is free. If it makes your day a little easier, you can buy me a beer.
+
+[![Buy me a beer](https://img.shields.io/badge/Buy_me_a_beer-%F0%9F%8D%BA-FFDD00?style=for-the-badge)](https://buymeacoffee.com/yossipardo)
 
 ## Contributing
 

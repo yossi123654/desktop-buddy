@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 300 146" width="300" height="146" role="img" aria-label="Zuzu walking back and forth, stopping to hop">
+  <!-- For the README. The drawing and the walk are those of src/renderer/pet.html and pet.css. -->
+  <style>
+    .place { animation: place 12s linear infinite }
+    @keyframes place { 0% { transform: translateX(0) } 32%, 50% { transform: translateX(160px) } 82%, 100% { transform: translateX(0) } }
+    .turn { transform-origin: 70px 75px; animation: turn 12s ease-in-out infinite }
+    @keyframes turn { 0%, 48.5% { transform: scaleX(1) } 50%, 98.5% { transform: scaleX(-1) } 100% { transform: scaleX(1) } }
+    .walk { opacity: 0; animation: walk 12s step-end infinite }
+    @keyframes walk { 0% { opacity: 1 } 32% { opacity: 0 } 50% { opacity: 1 } 82%, 100% { opacity: 0 } }
+    .stand { animation: stand 12s step-end infinite }
+    @keyframes stand { 0% { opacity: 0 } 32% { opacity: 1 } 50% { opacity: 0 } 82%, 100% { opacity: 1 } }
+
+    .bob { transform-origin: 70px 144px; animation: breathe 3.2s ease-in-out infinite }
+    @keyframes breathe { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.018, .972) } }
+    .antenna { transform-origin: 70px 67px; animation: sway 3.2s ease-in-out infinite }
+    @keyframes sway { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(4deg) } }
+    .glow { filter: blur(3px); opacity: .35; transform-box: fill-box; transform-origin: center; animation: glow 2.6s ease-in-out infinite }
+    @keyframes glow { 0%, 100% { opacity: .25; transform: scale(.9) } 50% { opacity: .45; transform: scale(1.1) } }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite }
+    .eye-r { animation-delay: .04s }
+    @keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.08) } }
+
+    .walk .bob { animation: walk-bob .38s ease-in-out infinite }
+    @keyframes walk-bob { 0%, 100% { transform: translateY(0) rotate(-2.5deg) } 50% { transform: translateY(-4px) rotate(2.5deg) } }
+    .walk .foot { animation: step .38s ease-in-out infinite }
+    .walk .foot-r { animation-delay: -.19s }
+    @keyframes step { 0%, 100% { transform: translate(-3px, 0) } 50% { transform: translate(4px, -5px) } }
+    .walk .face { transform: translateX(6px) }
+    .walk .pupil { transform: translate(3px, .5px) }
+
+    .jump { transform-origin: 70px 144px; animation: hop 12s ease-out infinite }
+    @keyframes hop {
+      0%, 36% { transform: none } 36.6% { transform: translateY(0) scale(1.08, .9) } 38.4% { transform: translateY(-16px) scale(.96, 1.06) }
+      40% { transform: translateY(0) scale(1.06, .93) } 41%, 86% { transform: none } 86.6% { transform: translateY(0) scale(1.08, .9) }
+      88.4% { transform: translateY(-16px) scale(.96, 1.06) } 90% { transform: translateY(0) scale(1.06, .93) } 91%, 100% { transform: none }
+    }
+    .happy { opacity: 0; animation: happy 12s step-end infinite }
+    @keyframes happy { 0% { opacity: 0 } 36% { opacity: 1 } 43% { opacity: 0 } 86% { opacity: 1 } 93%, 100% { opacity: 0 } }
+    .stand .eyes { animation: eyes 12s step-end infinite }
+    @keyframes eyes { 0% { opacity: 1 } 36% { opacity: 0 } 43% { opacity: 1 } 86% { opacity: 0 } 93%, 100% { opacity: 1 } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86ccfa"/><stop offset="1" stop-color="#2384d8"/></linearGradient>
+    <linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6fb8"/><stop offset="1" stop-color="#14578f"/></linearGradient>
+  </defs>
+  <g class="place">
+    <ellipse cx="70" cy="145" rx="30" ry="4" opacity=".22"/>
+    <g class="turn">
+      <g class="walk"><g class="foot"><ellipse cx="55" cy="139" rx="11" ry="6" fill="url(#foot)"/></g><g class="foot foot-r"><ellipse cx="85" cy="139" rx="11" ry="6" fill="url(#foot)"/></g>
+      <g class="bob">
+        <g class="antenna">
+          <path d="M70 67 C 70 54, 79 52, 82 42" fill="none" stroke="#1b6fb8" stroke-width="3.5" stroke-linecap="round"/>
+          <circle class="glow" cx="83" cy="36" r="11" fill="#67e8f9"/>
+          <circle cx="83" cy="36" r="6.5" fill="#67e8f9"/>
+          <circle cx="81" cy="34" r="2" fill="#fff" opacity=".85"/>
+        </g>
+        <path d="M70 64 C 96 64, 108 80, 108 104 C 108 128, 96 139, 70 139 C 44 139, 32 128, 32 104 C 32 80, 44 64, 70 64 Z" fill="url(#body)"/>
+        <ellipse cx="70" cy="118" rx="22" ry="15" fill="#fff" opacity=".16"/>
+        <path d="M46 84 C 49 75, 56 70, 64 69" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+        <g class="face">
+          <g class="eyes"><g class="eye "><ellipse cx="56" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="56.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="58.5" cy="95.5" r="1.7" fill="#fff"/></g></g><g class="eye eye-r"><ellipse cx="84" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="84.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="86.5" cy="95.5" r="1.7" fill="#fff"/></g></g></g>
+          <ellipse cx="43.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
+          <ellipse cx="96.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
+          <path d="M64.5 111 Q70 116.5 75.5 111" fill="none" stroke="#1f1b3a" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </g>
+      </g>
+      <g class="stand"><g class="jump"><g class="foot"><ellipse cx="55" cy="139" rx="11" ry="6" fill="url(#foot)"/></g><g class="foot foot-r"><ellipse cx="85" cy="139" rx="11" ry="6" fill="url(#foot)"/></g>
+      <g class="bob">
+        <g class="antenna">
+          <path d="M70 67 C 70 54, 79 52, 82 42" fill="none" stroke="#1b6fb8" stroke-width="3.5" stroke-linecap="round"/>
+          <circle class="glow" cx="83" cy="36" r="11" fill="#67e8f9"/>
+          <circle cx="83" cy="36" r="6.5" fill="#67e8f9"/>
+          <circle cx="81" cy="34" r="2" fill="#fff" opacity=".85"/>
+        </g>
+        <path d="M70 64 C 96 64, 108 80, 108 104 C 108 128, 96 139, 70 139 C 44 139, 32 128, 32 104 C 32 80, 44 64, 70 64 Z" fill="url(#body)"/>
+        <ellipse cx="70" cy="118" rx="22" ry="15" fill="#fff" opacity=".16"/>
+        <path d="M46 84 C 49 75, 56 70, 64 69" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+        <g class="face">
+          <g class="eyes"><g class="eye "><ellipse cx="56" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="56.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="58.5" cy="95.5" r="1.7" fill="#fff"/></g></g><g class="eye eye-r"><ellipse cx="84" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="84.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="86.5" cy="95.5" r="1.7" fill="#fff"/></g></g></g>
+          <path class="happy" d="M48 100 Q56 91 64 100 M76 100 Q84 91 92 100" fill="none" stroke="#1f1b3a" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="43.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
+          <ellipse cx="96.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
+          <path d="M64.5 111 Q70 116.5 75.5 111" fill="none" stroke="#1f1b3a" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+      </g>
+      </g></g>
+    </g>
+  </g>
+</svg>
