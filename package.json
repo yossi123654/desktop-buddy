@@ -1,6 +1,6 @@
 {
   "name": "desktop-buddy",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "A small animated AI companion that lives on your desktop: click it, ask it anything, and let it do things on your PC.",
   "main": "dist/main/main.js",
   "private": true,

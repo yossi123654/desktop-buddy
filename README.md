@@ -14,7 +14,7 @@ It thinks with a free brain that runs on your own computer, or with Groq, Claude
 This is a first working version, built to be read and extended. It is open source, and [contributions are welcome](CONTRIBUTING.md).
 
 <p align="center">
-  <img src="docs/screenshot.png" width="400" alt="Zuzu, a small blue character, under its chat bubble. It has set a reminder and answered a question about French.">
+  <img src="docs/screenshot.png" width="400" alt="Zuzu, a small orange character, under its chat bubble. It has set a reminder and answered a question about French.">
 </p>
 
 ## Start it
@@ -43,7 +43,7 @@ For Groq, Claude and GPT, paste the key in **Settings › General** and press **
 
 ### Or install it like an app
 
-`npm run dist` makes an installer, `release\Desktop Buddy Setup 0.4.0.exe` (about 197 MB, without the built-in brain's 2.5 GB, which downloads on first use; the number is the `version` in `package.json`). Run it on any Windows 10 or 11 PC: it installs for your user only (no admin prompt) into `%LOCALAPPDATA%\Programs\desktop-buddy`, adds Start menu and desktop shortcuts, and starts the buddy. Node.js is not needed there.
+`npm run dist` makes an installer, `release\Desktop Buddy Setup 0.4.1.exe` (about 197 MB, without the built-in brain's 2.5 GB, which downloads on first use; the number is the `version` in `package.json`). Run it on any Windows 10 or 11 PC: it installs for your user only (no admin prompt) into `%LOCALAPPDATA%\Programs\desktop-buddy`, adds Start menu and desktop shortcuts, and starts the buddy. Node.js is not needed there.
 
 - The installer is not signed, so Windows SmartScreen says "Windows protected your PC" the first time. Choose **More info › Run anyway**.
 - The first time, it offers the same download (or asks for a key, if you choose another brain). The installed app keeps its settings file in its data folder, `%APPDATA%\desktop-buddy\.env`, not in the project folder.
@@ -53,7 +53,7 @@ For Groq, Claude and GPT, paste the key in **Settings › General** and press **
 
 ### The light version
 
-`npm run dist:lite` makes a smaller app, **Desktop Buddy Lite**: `release\lite\Desktop Buddy Lite Setup 0.4.0.exe`. It is the same Zuzu with the same tools, reminders, memory and morning briefing, without the parts that run big models on your computer.
+`npm run dist:lite` makes a smaller app, **Desktop Buddy Lite**: `release\lite\Desktop Buddy Lite Setup 0.4.1.exe`. It is the same Zuzu with the same tools, reminders, memory and morning briefing, without the parts that run big models on your computer.
 
 | | Full | Lite |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ Right-click › **Listen for "Zuzu"** (or the switch in **Settings › Voice and
 
 Right-click the character › **Character** to pick a look, or open **Settings › Character** to see them all side by side:
 
-- **Zuzu** in Sky blue, Purple, Mint, Sunset, Bubblegum or Sunny, with all its animations.
+- **Zuzu** in Sunset (the default), Sky blue, Purple, Mint, Bubblegum or Sunny, with all its animations.
 - A ready-made **Cat, Robot, Ghost, Penguin or Frog** (drawn in `assets/characters/`).
 - **Your own picture**, see below.
 

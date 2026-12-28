@@ -760,11 +760,12 @@ function newChat(): void {
 
 // ---------- the character's look: Zuzu's colours, a ready-made character, or the user's picture ----------
 
+const DEFAULT_THEME = 'sunset';
 const THEMES: Array<[string, string]> = [
+  ['sunset', 'Sunset'],
   ['sky', 'Sky blue'],
   ['purple', 'Purple'],
   ['mint', 'Mint'],
-  ['sunset', 'Sunset'],
   ['bubblegum', 'Bubblegum'],
   ['sunny', 'Sunny'],
 ];
@@ -809,7 +810,7 @@ function isLook(look: unknown): look is Look {
 function currentLook(): Look {
   const saved = choices.read().look;
   if (isLook(saved) && (saved !== 'picture' || currentPicture())) return saved;
-  return currentPicture() ? 'picture' : 'theme:sky';
+  return currentPicture() ? 'picture' : `theme:${DEFAULT_THEME}`;
 }
 
 function setLook(look: Look): void {
@@ -912,7 +913,7 @@ function openMemory(): void {
 
 function sendPicture(look: Look = currentLook()): void {
   let dataUrl: string | null = null;
-  let theme = 'sky';
+  let theme = DEFAULT_THEME;
   try {
     if (look.startsWith('theme:')) {
       theme = look.slice('theme:'.length);

@@ -482,6 +482,14 @@ svg {
 /* ---------- colour themes (Zuzu's colours; chosen from the right-click menu) ---------- */
 
 svg {
+  --c-hi: #fff1dc;
+  --c-top: #ffc787;
+  --c-mid: #fc8742;
+  --c-low: #e2532a;
+  --c-deep: #98281d;
+  --c-rim: #ffd977;
+}
+.theme-sky {
   --c-hi: #e2f7ff;
   --c-top: #93d8ff;
   --c-mid: #429ff5;
@@ -504,14 +512,6 @@ svg {
   --c-low: #11977a;
   --c-deep: #065a4b;
   --c-rim: #d0ffb8;
-}
-.theme-sunset {
-  --c-hi: #fff1dc;
-  --c-top: #ffc787;
-  --c-mid: #fc8742;
-  --c-low: #e2532a;
-  --c-deep: #98281d;
-  --c-rim: #ffd977;
 }
 .theme-bubblegum {
   --c-hi: #fff1f8;

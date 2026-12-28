@@ -239,7 +239,7 @@ export interface BuddyApi {
   onPetCue(cb: (cue: PetCue) => void): void;
   /** A data: URL of the user's own picture to show instead of Zuzu, or null for Zuzu. */
   onPetImage(cb: (dataUrl: string | null) => void): void;
-  /** Zuzu's colour theme: sky, purple, mint, sunset, bubblegum or sunny. */
+  /** Zuzu's colour theme: sunset (the default), sky, purple, mint, bubblegum or sunny. */
   onPetTheme(cb: (theme: string) => void): void;
 
   // Chat window

@@ -45,8 +45,8 @@ window.buddy.onPetTheme((theme) => {
   for (const cls of Array.from(pet.classList)) {
     if (cls.startsWith('theme-')) pet.classList.remove(cls);
   }
-  // Sky blue is the default and needs no class.
-  if (/^[a-z]+$/.test(theme) && theme !== 'sky') pet.classList.add(`theme-${theme}`);
+  // Sunset is the default (the colours on the svg itself in pet.css) and needs no class.
+  if (/^[a-z]+$/.test(theme) && theme !== 'sunset') pet.classList.add(`theme-${theme}`);
 });
 window.buddy.onPetEyes((x, y) => {
   // The whole character is mirrored when it faces left, so mirror the look too.
