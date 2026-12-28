@@ -20,7 +20,9 @@
     "start": "npm run build && electron .",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
     "pack": "npm run build && electron-builder --win --dir",
-    "dist": "npm run build && electron-builder --win"
+    "dist": "npm run build && electron-builder --win",
+    "pack:lite": "npm run build && electron-builder --win --dir --config build/lite.js",
+    "dist:lite": "npm run build && electron-builder --win --config build/lite.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

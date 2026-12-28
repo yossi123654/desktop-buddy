@@ -51,6 +51,21 @@ For Groq, Claude and GPT, paste the key in **Settings › General** and press **
 - To update, run a newer installer. It closes the buddy, replaces the program, and keeps your data, your settings and Start with Windows. **Settings › About** shows which version you have.
 - Uninstall it from Settings › Apps. Your data folder stays, in case you install it again.
 
+### The light version
+
+`npm run dist:lite` makes a smaller app, **Desktop Buddy Lite**: `release\lite\Desktop Buddy Lite Setup 0.4.0.exe`. It is the same Zuzu with the same tools, reminders, memory and morning briefing, without the parts that run big models on your computer.
+
+| | Full | Lite |
+| --- | --- | --- |
+| Installer | 197 MB | 124 MB |
+| On disk | 625 MB, plus about 3 GB of downloaded models if you use them all | 376 MB, nothing more to download |
+| Memory | About 0.5 GB at rest, 1.5 to 1.9 GB once its voice and speech recognition are loaded, and 3.3 GB more for the built-in brain | About 0.5 to 0.7 GB |
+| Brains | Built-in, Groq, Claude, GPT | Groq, Claude, GPT (each needs a key; Groq's is free) |
+| Reads replies aloud | A natural voice for English, Windows voices for the rest | Windows voices |
+| Microphone button, listening for its name | Yes | No. To speak instead of typing, click in the message box and press `Win+H`, Windows' own voice typing |
+
+Lite installs beside the full app, with its own shortcuts and its own **Start with Windows**. The two share the data folder, so your key, memory, reminders and look are the same in both, and only one runs at a time: starting the second opens the first one's bubble. If the full app uses the built-in brain, Lite uses Claude, Groq or GPT instead, whichever has a key, so what you ask goes to that service. The full app's own choice stays as it was.
+
 ## Use it
 
 | Do this | What happens |

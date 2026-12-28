@@ -29,6 +29,7 @@ import type { BrainPhase, Engine } from './brain';
 import { ClaudeEngine } from './brain-claude';
 import { GroqEngine } from './brain-groq';
 import { OpenAIEngine } from './brain-openai';
+import { APP_ID, APP_TITLE, LITE, NOT_IN_LITE } from './edition';
 import { LOCAL_MODELS, LlmHost, LocalEngine, LocalModels, formatGB, localModelInfo } from './local-brain';
 import { ChoiceStore } from './choices';
 import { Memory, looksSensitive, memoryTools } from './memory';
@@ -256,6 +257,7 @@ function sendHello(): void {
     hotkeysFailed,
     setup: brainSetup(cfg),
     neuralVoice: cfg.voice !== 'windows',
+    mic: !LITE,
     translateTo: otherLanguage(cfg.translateTo),
   });
   updateTrayTip();
@@ -374,7 +376,8 @@ function briefingPrompt(): string {
 let screenLocked = false;
 
 function wakeWanted(): boolean {
-  return choices.read().wake === true;
+  // The full app shares this choice, so Lite leaves it saved and does not act on it.
+  return !LITE && choices.read().wake === true;
 }
 
 function listeningNow(): boolean {
@@ -555,7 +558,7 @@ const brain = new Brain({
 
 // ---------- choosing a brain ----------
 
-const BRAIN_CHOICES: Choice[] = [
+const ALL_BRAINS: Choice[] = [
   {
     id: 'local',
     label: 'Built-in (free)',
@@ -577,6 +580,8 @@ const BRAIN_CHOICES: Choice[] = [
     note: "OpenAI's GPT, with your own API key (paid for by use). Searches the web and can see the screen.",
   },
 ];
+
+const BRAIN_CHOICES = ALL_BRAINS.filter((c) => (BRAINS as readonly string[]).includes(c.id));
 
 const KEY_SITES: Record<KeyBrain, { label: string; where: string; url: string; env: string; starts: string; free: boolean }> = {
   claude: {
@@ -625,6 +630,7 @@ function brainSetup(cfg: Config = loadConfig()): BrainSetup | null {
 
 /** Starts downloading the built-in model. Progress shows in the bubble's and the settings window's status line. */
 function startModelDownload(): Outcome {
+  if (LITE) return fail(NOT_IN_LITE);
   const info = localModelInfo(loadConfig().localModel);
   if (localModels.isDownloaded(info)) return done('The built-in brain is already on this computer.');
   if (localModels.downloading) return done('It is downloading already.');
@@ -1180,7 +1186,7 @@ function settingsState(): SettingsState {
     walkModes: WALK_MODES.map(([id, label]) => ({ id, label })),
     readAloud,
     voice: cfg.voice,
-    voices: withCurrent(VOICES, cfg.voice),
+    voices: LITE ? VOICES.filter((v) => v.id === 'windows') : withCurrent(VOICES, cfg.voice),
     sttModel: cfg.sttModel,
     sttModels: withCurrent(STT_MODELS, cfg.sttModel),
     sttLanguage: cfg.sttLanguage ?? '',
@@ -1206,6 +1212,8 @@ function settingsState(): SettingsState {
     reminders: reminders.upcoming().map((r) => ({ id: r.id, when: formatWhen(r.at), text: r.text, repeat: r.repeat })),
     settingsFile: settingsPath(),
     dataFolder: dataDir,
+    title: APP_TITLE,
+    lite: LITE,
     version: app.getVersion(),
     installed: app.isPackaged,
   };
@@ -1308,6 +1316,7 @@ function applyChange(change: unknown): Outcome {
         emitChat({ type: 'voice', on: value });
         return done();
       case 'wake':
+        if (LITE) return fail(NOT_IN_LITE);
         setWake(value);
         return done(value ? `Listening for “${cfg.name}”.` : undefined);
       case 'briefing':
@@ -1322,6 +1331,7 @@ function applyChange(change: unknown): Outcome {
   }
   if (typeof value !== 'string') return fail('Unknown setting.');
   const v = value.replace(/\s+/g, ' ').trim();
+  if (LITE && (key === 'localModel' || key === 'voice' || key === 'sttModel' || key === 'sttLanguage')) return fail(NOT_IN_LITE);
 
   switch (key) {
     case 'name':
@@ -1557,6 +1567,11 @@ async function handleSettings(request: unknown): Promise<SettingsReply> {
         outcome = done();
         break;
       case 'delete-model': {
+        // The full app may be using it: they share the data folder.
+        if (LITE) {
+          outcome = fail(NOT_IN_LITE);
+          break;
+        }
         if (localModels.downloading) localModels.cancel();
         if (loadConfig().brain === 'local') brain.stop();
         await llmHost.stop();
@@ -1664,12 +1679,16 @@ function buildMenu(): Menu {
     { type: 'separator' },
     { label: 'New chat', click: newChat },
     { label: 'Settings…', click: () => openSettings() },
-    {
-      label: `Listen for “${cfg.name}”`,
-      type: 'checkbox',
-      checked: wakeWanted(),
-      click: (item) => setWake(item.checked),
-    },
+    ...(LITE
+      ? []
+      : [
+          {
+            label: `Listen for “${cfg.name}”`,
+            type: 'checkbox' as const,
+            checked: wakeWanted(),
+            click: (item: Electron.MenuItem) => setWake(item.checked),
+          },
+        ]),
     ...(process.platform === 'win32'
       ? [
           {
@@ -1910,11 +1929,13 @@ function wireIpc(): void {
 }
 
 function getTranscriber(): Transcriber {
+  if (LITE) throw new Error(NOT_IN_LITE);
   transcriber ??= new Transcriber(path.join(app.getPath('userData'), 'speech-models'), emitStatus);
   return transcriber;
 }
 
 function getSpeaker(): Speaker {
+  if (LITE) throw new Error(NOT_IN_LITE);
   speaker ??= new Speaker(path.join(app.getPath('userData'), 'speech-models'), emitStatus);
   return speaker;
 }
@@ -1944,15 +1965,15 @@ function startEyeTracking(): void {
 // ---------- start ----------
 
 function init(): void {
-  if (process.platform === 'win32') app.setAppUserModelId('local.desktop-buddy');
+  if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
   ensureEnvFile();
 
-  // Only the chat bubble may use the microphone; nothing else is granted.
+  // Only the chat bubble may use the microphone (in Lite, nothing may); nothing else is granted.
   session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
-    callback(permission === 'media' && webContents === chatWin?.webContents);
+    callback(!LITE && permission === 'media' && webContents === chatWin?.webContents);
   });
   session.defaultSession.setPermissionCheckHandler(
-    (webContents, permission) => permission === 'media' && webContents === chatWin?.webContents,
+    (webContents, permission) => !LITE && permission === 'media' && webContents === chatWin?.webContents,
   );
 
   motion.walkMode = savedWalkMode() ?? loadConfig().walk;

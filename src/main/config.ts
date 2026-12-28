@@ -5,6 +5,7 @@
 // .env in its data folder instead (useSettingsFolder).
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { LITE } from './edition';
 
 export const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 const ENV_EXAMPLE_PATH = path.join(PROJECT_ROOT, '.env.example');
@@ -25,7 +26,8 @@ export function settingsPath(): string {
  * Claude or GPT (each with the user's own paid key).
  */
 export type Brain = 'local' | 'groq' | 'claude' | 'openai';
-export const BRAINS: readonly Brain[] = ['local', 'groq', 'claude', 'openai'];
+/** The brains this build has. */
+export const BRAINS: readonly Brain[] = LITE ? ['groq', 'claude', 'openai'] : ['local', 'groq', 'claude', 'openai'];
 
 /** Groq's OpenAI-compatible API. */
 export const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
@@ -161,24 +163,36 @@ function parseWalk(value: string): Config['walk'] {
   return 'wander';
 }
 
+/** The brain to use when none is chosen, or the chosen one is not in this build. */
+function defaultBrain(keys: { claude: boolean; openai: boolean; groq: boolean }): Brain {
+  // Someone who set up a Claude key before there was a choice keeps Claude.
+  if (keys.claude) return 'claude';
+  if (!LITE) return 'local';
+  // Lite has no built-in brain: one with a key, else Groq, whose key is free.
+  return keys.openai && !keys.groq ? 'openai' : 'groq';
+}
+
 export function loadConfig(): Config {
   const fileVars = parseEnvFile(envPath);
   const get = (key: string): string => (fileVars[key] || process.env[key] || '').trim();
 
   const apiKey = get('ANTHROPIC_API_KEY') || null;
   const chosen = get('BUDDY_BRAIN').toLowerCase();
-  // Someone who set up a Claude key before there was a choice keeps Claude.
-  const brain = (BRAINS as readonly string[]).includes(chosen) ? (chosen as Brain) : apiKey ? 'claude' : 'local';
+  const openaiKey = get('OPENAI_API_KEY') || null;
+  const groqKey = get('GROQ_API_KEY') || null;
+  const brain = (BRAINS as readonly string[]).includes(chosen)
+    ? (chosen as Brain)
+    : defaultBrain({ claude: Boolean(apiKey), openai: Boolean(openaiKey), groq: Boolean(groqKey) });
 
   return {
     brain,
     apiKey,
     baseUrl: get('ANTHROPIC_BASE_URL') || null,
     model: get('BUDDY_MODEL') || 'claude-sonnet-5-5',
-    openaiKey: get('OPENAI_API_KEY') || null,
+    openaiKey,
     openaiBaseUrl: get('OPENAI_BASE_URL') || null,
     openaiModel: get('BUDDY_OPENAI_MODEL') || 'gpt-6.2-sol',
-    groqKey: get('GROQ_API_KEY') || null,
+    groqKey,
     groqBaseUrl: get('GROQ_BASE_URL') || GROQ_BASE_URL,
     groqModel: get('BUDDY_GROQ_MODEL') || 'openai/gpt-oss-120b',
     localModel: get('BUDDY_LOCAL_MODEL') || 'qwen3-4b',
@@ -189,6 +203,7 @@ export function loadConfig(): Config {
     walk: parseWalk(get('BUDDY_WALK')),
     sttModel: get('BUDDY_STT_MODEL') || 'Xenova/whisper-base',
     sttLanguage: get('BUDDY_STT_LANGUAGE').toLowerCase() || null,
-    voice: get('BUDDY_VOICE').toLowerCase() || 'am_michael',
+    // The setting stays as it is for the full app, which shares the file.
+    voice: LITE ? 'windows' : get('BUDDY_VOICE').toLowerCase() || 'am_michael',
   };
 }

@@ -418,7 +418,7 @@ function buildGeneral(sec: HTMLElement): void {
   });
   onState((s) => {
     if (document.activeElement !== nameInput) nameInput.value = s.name;
-    setDesc(name, `What the character is called. It answers to this name when it listens for it.`);
+    setDesc(name, `What the character is called.${s.lite ? '' : ' It answers to this name when it listens for it.'}`);
   });
 }
 
@@ -580,6 +580,12 @@ function buildVoice(sec: HTMLElement): void {
   voice.control.append(tryIt);
   tryIt.addEventListener('click', () => void tryVoice(voiceSelect.value, tryIt));
 
+  const typing = card(
+    sec,
+    'Speak instead of typing',
+    'Click in the message box and press the Windows key and H: Windows types what you say. This is part of Windows, and it uses the internet.',
+  );
+
   const stt = card(sec, 'Speech recognition', 'Turns what you say into text, on this computer: for the microphone button and for listening for the name.');
   dropdown(stt, 'Speech recognition model', (s) => s.sttModels, (s) => s.sttModel, (value) => void change({ key: 'sttModel', value }));
   choiceNote(stt, (s) => s.sttModels, (s) => s.sttModel);
@@ -602,6 +608,13 @@ function buildVoice(sec: HTMLElement): void {
       `Say “${s.name}” and then your question, from anywhere in the room. What it hears is turned into text on this computer, ` +
         'and only what starts with the name is sent to Claude. Not while the screen is locked or the character is hidden.',
     );
+    // Lite has only the Windows voices and no speech recognition.
+    byId('nav-voice').textContent = s.lite ? 'Voice' : 'Voice and listening';
+    byId('title-voice').textContent = s.lite ? 'Voice' : 'Voice and listening';
+    if (s.lite) setDesc(voice, 'Replies are read by the voices installed in Windows.');
+    voiceSelect.hidden = s.lite;
+    typing.el.hidden = !s.lite;
+    for (const row of [stt, language, wake]) row.el.hidden = s.lite;
   });
 }
 
@@ -878,6 +891,7 @@ function buildMemory(sec: HTMLElement): void {
 function buildAbout(sec: HTMLElement): void {
   const about = card(sec, 'Desktop Buddy');
   onState((s) => {
+    about.title.textContent = s.title;
     setDesc(about, `Version ${s.version}, ${s.installed ? 'the installed app' : 'run from the project folder'}.`);
   });
 
@@ -888,7 +902,7 @@ function buildAbout(sec: HTMLElement): void {
   file.control.append(openFile);
   openFile.addEventListener('click', () => void ask({ type: 'open', what: 'settings-file' }, true));
 
-  const data = card(sec, 'Data folder', 'Memory, reminders, your picture, the other choices, and the downloaded voice and speech models.');
+  const data = card(sec, 'Data folder');
   const dataPath = make('code', 'path');
   data.body.append(dataPath);
   const openData = button('Open');
@@ -896,6 +910,12 @@ function buildAbout(sec: HTMLElement): void {
   openData.addEventListener('click', () => void ask({ type: 'open', what: 'data-folder' }, true));
 
   onState((s) => {
+    setDesc(
+      data,
+      s.lite
+        ? 'Memory, reminders, your picture and the other choices. The full Desktop Buddy uses the same folder.'
+        : 'Memory, reminders, your picture, the other choices, and the downloaded voice and speech models.',
+    );
     filePath.textContent = s.settingsFile;
     dataPath.textContent = s.dataFolder;
   });

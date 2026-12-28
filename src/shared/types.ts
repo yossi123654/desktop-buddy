@@ -42,6 +42,8 @@ export type ChatEvent =
       setup: BrainSetup | null;
       /** English replies are read by the local neural voice (Kokoro) rather than a Windows voice. */
       neuralVoice: boolean;
+      /** False in Lite, which has no speech recognition: the microphone button is hidden. */
+      mic: boolean;
       /** The language "Translate" turns English text into; null = ask. */
       translateTo: string | null;
     }
@@ -153,6 +155,10 @@ export interface SettingsState {
   reminders: Array<{ id: string; when: string; text: string; repeat: string }>;
   settingsFile: string;
   dataFolder: string;
+  /** "Desktop Buddy" or "Desktop Buddy Lite". */
+  title: string;
+  /** The Lite build: no built-in brain, natural voice or speech recognition. */
+  lite: boolean;
   version: string;
   /** The installed app, rather than a copy run from the project folder. */
   installed: boolean;

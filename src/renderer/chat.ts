@@ -1274,6 +1274,7 @@ function handle(event: ChatEvent): void {
       if (!attached) input.placeholder = `Ask ${event.name} anything…`;
       document.title = event.name;
       neuralVoice = event.neuralVoice;
+      btnMic.hidden = !event.mic;
       clipHotkey = event.clipHotkey;
       translateTo = event.translateTo;
       // Said once per problem: hello comes again whenever a setting changes.

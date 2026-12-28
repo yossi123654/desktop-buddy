@@ -631,6 +631,9 @@ textarea::placeholder {
   place-items: center;
   color: var(--muted);
 }
+.round[hidden] {
+  display: none;
+}
 .round:hover {
   color: var(--text);
   background: var(--bg-soft);
