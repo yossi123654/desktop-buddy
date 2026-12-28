@@ -15,7 +15,6 @@ svg {
   --facing: 1;
   --ex: 0;
   --ey: 0;
-  --orb: #67e8f9;
 }
 
 #char {
@@ -24,40 +23,8 @@ svg {
 
 /* ---------- static look ---------- */
 
-.shadow {
-  fill: rgba(0, 0, 0, 0.22);
-}
-.stalk {
-  fill: none;
-  stroke: var(--c-line);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-}
-.orb {
-  fill: var(--orb);
-  transition: fill 0.25s;
-}
-.orb-glow {
-  fill: var(--orb);
-  opacity: 0.35;
-  filter: blur(3px);
-  transition: fill 0.25s;
-}
-.orb-shine {
-  fill: rgba(255, 255, 255, 0.85);
-}
-.belly {
-  fill: rgba(255, 255, 255, 0.16);
-}
-.shine {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.45);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.cheek {
-  fill: #ff9ecb;
-  opacity: 0.55;
+.sock {
+  fill: var(--c-deep);
 }
 .mouth-smile,
 .mouth-flat,
@@ -65,11 +32,8 @@ svg {
 .smile-eyes path {
   fill: none;
   stroke: #1f1b3a;
-  stroke-width: 2.6;
+  stroke-width: 2.8;
   stroke-linecap: round;
-}
-.mouth-open {
-  fill: #1f1b3a;
 }
 .mouth-open,
 .mouth-flat,
@@ -89,8 +53,8 @@ svg {
   transition: transform 0.2s ease-in-out;
 }
 
-/* Things that float beside the head sit on the side away from the antenna,
-   so they swap sides when the character turns around. */
+/* Things that float beside the head keep to one side of it, and swap sides
+   when the character turns around. */
 .aside-shift {
   transform: translateX(calc((1 - var(--facing)) * 36px));
 }
@@ -99,48 +63,31 @@ svg {
   transform: scaleX(var(--facing));
 }
 
+/* Breathing stretches the whole figure, which repaints it each time. In small steps (under
+   half a pixel each) it looks the same and costs about a third. The curve is in the keyframes. */
 .bob {
   transform-origin: 70px 144px;
-  animation: breathe 3.2s ease-in-out infinite;
+  animation: breathe 3.2s steps(3, end) infinite;
 }
 @keyframes breathe {
   0%,
   100% {
     transform: scale(1, 1);
   }
+  12.5%,
+  87.5% {
+    transform: scale(1.0026, 0.9959);
+  }
+  25%,
+  75% {
+    transform: scale(1.009, 0.986);
+  }
+  37.5%,
+  62.5% {
+    transform: scale(1.0154, 0.9761);
+  }
   50% {
     transform: scale(1.018, 0.972);
-  }
-}
-
-.antenna {
-  transform-origin: 70px 67px;
-  animation: sway 3.2s ease-in-out infinite;
-}
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
-}
-
-.orb-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: glow 2.6s ease-in-out infinite;
-}
-@keyframes glow {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(1.1);
   }
 }
 
@@ -201,8 +148,32 @@ svg {
     transform: translate(4px, -5px);
   }
 }
+.arm {
+  transition: transform 0.2s ease-out;
+}
+.arm-l {
+  transform-origin: 35px 101px;
+}
+.arm-r {
+  transform-origin: 105px 101px;
+}
+.m-walk .arm {
+  animation: swing 0.38s ease-in-out infinite;
+}
+.m-walk .arm-r {
+  animation-delay: -0.19s;
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
 .m-walk .face {
-  transform: translateX(6px);
+  transform: translateX(4px);
 }
 .m-walk .pupil-g {
   transform: translate(3px, 0.5px);
@@ -210,28 +181,29 @@ svg {
 
 /* ---------- sleeping ---------- */
 
-.m-sleep {
-  --orb: #94a3b8;
-}
 .m-sleep .bob {
-  animation: sleep-breathe 4.4s ease-in-out infinite;
+  animation: sleep-breathe 4.4s steps(3, end) infinite;
 }
 @keyframes sleep-breathe {
   0%,
   100% {
     transform: scale(1.02, 0.94);
   }
+  12.5%,
+  87.5% {
+    transform: scale(1.0244, 0.9341);
+  }
+  25%,
+  75% {
+    transform: scale(1.035, 0.92);
+  }
+  37.5%,
+  62.5% {
+    transform: scale(1.0456, 0.9059);
+  }
   50% {
     transform: scale(1.05, 0.9);
   }
-}
-.m-sleep .antenna {
-  animation: none;
-  transform: rotate(38deg);
-}
-.m-sleep .orb-glow {
-  animation: none;
-  opacity: 0.12;
 }
 .m-sleep .eye,
 .m-sleep .mouth-smile {
@@ -244,9 +216,10 @@ svg {
 }
 .z {
   font: 700 15px 'Segoe UI', system-ui, sans-serif;
-  fill: var(--c-pale);
-  stroke: var(--c-dark);
-  stroke-width: 0.6;
+  fill: #ffffff;
+  stroke: var(--c-low);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
   paint-order: stroke;
   opacity: 0;
   animation: zfloat 3.3s ease-in-out infinite;
@@ -310,6 +283,14 @@ svg {
 .m-fall .mouth-open {
   display: block;
 }
+.m-drag .arm-l,
+.m-fall .arm-l {
+  transform: rotate(96deg);
+}
+.m-drag .arm-r,
+.m-fall .arm-r {
+  transform: rotate(-96deg);
+}
 .m-drag .shadow,
 .m-fall .shadow {
   display: none;
@@ -350,6 +331,12 @@ svg {
     transform: translateY(0) scale(1, 1);
   }
 }
+.cue-hop .arm-l {
+  transform: rotate(112deg);
+}
+.cue-hop .arm-r {
+  transform: rotate(-112deg);
+}
 .cue-hop .eye {
   display: none;
 }
@@ -359,23 +346,43 @@ svg {
 
 /* ---------- activity: what its mind is doing ---------- */
 
-.a-listening {
-  --orb: #4ade80;
+.waves {
+  display: none;
 }
-.a-listening .orb-glow {
-  animation: pulse 0.9s ease-in-out infinite;
+.a-listening .waves {
+  display: block;
 }
-.a-listening .antenna {
-  animation: none;
-  transform: rotate(-8deg);
+.wave path {
+  fill: none;
+  stroke-linecap: round;
+}
+.wave-edge {
+  stroke: #ffffff;
+  stroke-width: 6.4;
+}
+.wave-line {
+  stroke: #16a34a;
+  stroke-width: 3.4;
+}
+.wave {
+  animation: wave 1.2s ease-in-out infinite;
+}
+.w2 {
+  animation-delay: 0.18s;
+}
+.w3 {
+  animation-delay: 0.36s;
+}
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
 }
 
-.a-thinking {
-  --orb: #fbbf24;
-}
-.a-thinking .orb-glow {
-  animation: pulse 0.6s ease-in-out infinite;
-}
 .a-thinking .pupil-g {
   transform: translate(-2.2px, -3.6px);
 }
@@ -383,9 +390,6 @@ svg {
   display: block;
 }
 .dot {
-  fill: #ffffff;
-  stroke: var(--c-bottom);
-  stroke-width: 1.5;
   transform-box: fill-box;
   transform-origin: center;
   animation: dot 1.05s ease-in-out infinite;
@@ -409,9 +413,6 @@ svg {
   }
 }
 
-.a-talking {
-  --orb: #f472b6;
-}
 .a-talking .mouth-smile {
   display: none;
 }
@@ -430,12 +431,6 @@ svg {
   }
 }
 
-.a-asking {
-  --orb: #fb923c;
-}
-.a-asking .orb-glow {
-  animation: pulse 0.5s ease-in-out infinite;
-}
 .a-asking .badge-ask,
 .a-done .badge-done {
   display: block;
@@ -443,17 +438,9 @@ svg {
   transform-origin: center bottom;
   animation: badge 0.9s ease-in-out infinite;
 }
-.a-done {
-  --orb: #4ade80;
-}
-.badge circle {
-  fill: #ffffff;
-  stroke: var(--c-bottom);
-  stroke-width: 2.5;
-}
 .badge text {
-  font: 800 19px 'Segoe UI', system-ui, sans-serif;
-  fill: var(--c-bottom);
+  font: 800 20px 'Segoe UI', system-ui, sans-serif;
+  fill: var(--c-low);
   text-anchor: middle;
 }
 @keyframes badge {
@@ -466,22 +453,9 @@ svg {
   }
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.35);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bob,
-  .antenna,
-  .orb-glow,
+  .arm,
   .foot {
     animation-duration: 0s !important;
     animation-iteration-count: 1 !important;
@@ -497,67 +471,79 @@ svg {
   display: inline;
 }
 .custom .foot,
-.custom .antenna,
-.custom .body,
-.custom .belly,
-.custom .shine,
-.custom .face {
+.custom .zuzu {
   display: none;
+}
+/* Beside the head: the other characters are taller, with ears and eyes up there. */
+.custom .waves {
+  transform: translate(-16px, 2px);
 }
 
 /* ---------- colour themes (Zuzu's colours; chosen from the right-click menu) ---------- */
 
 svg {
-  --c-top: #86ccfa;
-  --c-bottom: #2384d8;
-  --c-line: #1b6fb8;
-  --c-dark: #14578f;
-  --c-pale: #c4e6fc;
+  --c-hi: #e2f7ff;
+  --c-top: #93d8ff;
+  --c-mid: #429ff5;
+  --c-low: #1f6ad8;
+  --c-deep: #123c98;
+  --c-rim: #93f2ff;
 }
 .theme-purple {
-  --c-top: #a596ff;
-  --c-bottom: #5b46e0;
-  --c-line: #4a38c9;
-  --c-dark: #372a9e;
-  --c-pale: #c7bfff;
+  --c-hi: #f1ebff;
+  --c-top: #c3afff;
+  --c-mid: #8166f5;
+  --c-low: #5738d6;
+  --c-deep: #321a92;
+  --c-rim: #f3abff;
 }
 .theme-mint {
-  --c-top: #86e8c4;
-  --c-bottom: #1fa97f;
-  --c-line: #0f8a6a;
-  --c-dark: #0b6b52;
-  --c-pale: #c8f5e5;
+  --c-hi: #e6fff5;
+  --c-top: #97f2d0;
+  --c-mid: #35c99c;
+  --c-low: #11977a;
+  --c-deep: #065a4b;
+  --c-rim: #d0ffb8;
 }
 .theme-sunset {
-  --c-top: #ffc08a;
-  --c-bottom: #f0702a;
-  --c-line: #c2410c;
-  --c-dark: #9a3412;
-  --c-pale: #ffe0c4;
+  --c-hi: #fff1dc;
+  --c-top: #ffc787;
+  --c-mid: #fc8742;
+  --c-low: #e2532a;
+  --c-deep: #98281d;
+  --c-rim: #ffd977;
 }
 .theme-bubblegum {
-  --c-top: #ffb8dc;
-  --c-bottom: #e0498f;
-  --c-line: #be185d;
-  --c-dark: #9d174d;
-  --c-pale: #ffd6ea;
+  --c-hi: #fff1f8;
+  --c-top: #ffc0df;
+  --c-mid: #f774b1;
+  --c-low: #d8418e;
+  --c-deep: #8a1d64;
+  --c-rim: #ffcbb0;
 }
 .theme-sunny {
-  --c-top: #fde68a;
-  --c-bottom: #e5a90c;
-  --c-line: #b7791f;
-  --c-dark: #92600e;
-  --c-pale: #fff3c4;
+  --c-hi: #fffce4;
+  --c-top: #ffea8c;
+  --c-mid: #f9c531;
+  --c-low: #df9510;
+  --c-deep: #985707;
+  --c-rim: #fff8ac;
+}
+.c-hi {
+  stop-color: var(--c-hi);
 }
 .c-top {
   stop-color: var(--c-top);
 }
-.c-bottom {
-  stop-color: var(--c-bottom);
+.c-mid {
+  stop-color: var(--c-mid);
 }
-.c-line {
-  stop-color: var(--c-line);
+.c-low {
+  stop-color: var(--c-low);
 }
-.c-dark {
-  stop-color: var(--c-dark);
+.c-deep {
+  stop-color: var(--c-deep);
+}
+.c-rim {
+  stop-color: var(--c-rim);
 }

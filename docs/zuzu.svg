@@ -12,10 +12,6 @@
 
     .bob { transform-origin: 70px 144px; animation: breathe 3.2s ease-in-out infinite }
     @keyframes breathe { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.018, .972) } }
-    .antenna { transform-origin: 70px 67px; animation: sway 3.2s ease-in-out infinite }
-    @keyframes sway { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(4deg) } }
-    .glow { filter: blur(3px); opacity: .35; transform-box: fill-box; transform-origin: center; animation: glow 2.6s ease-in-out infinite }
-    @keyframes glow { 0%, 100% { opacity: .25; transform: scale(.9) } 50% { opacity: .45; transform: scale(1.1) } }
     .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite }
     .eye-r { animation-delay: .04s }
     @keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.08) } }
@@ -25,7 +21,12 @@
     .walk .foot { animation: step .38s ease-in-out infinite }
     .walk .foot-r { animation-delay: -.19s }
     @keyframes step { 0%, 100% { transform: translate(-3px, 0) } 50% { transform: translate(4px, -5px) } }
-    .walk .face { transform: translateX(6px) }
+    .walk .face { transform: translateX(4px) }
+    .arm-l { transform-origin: 35px 101px }
+    .arm-r { transform-origin: 105px 101px }
+    .walk .arm { animation: swing .38s ease-in-out infinite }
+    .walk .arm-r { animation-delay: -.19s }
+    @keyframes swing { 0%, 100% { transform: rotate(-16deg) } 50% { transform: rotate(18deg) } }
     .walk .pupil { transform: translate(3px, .5px) }
 
     .jump { transform-origin: 70px 144px; animation: hop 12s ease-out infinite }
@@ -34,6 +35,10 @@
       40% { transform: translateY(0) scale(1.06, .93) } 41%, 86% { transform: none } 86.6% { transform: translateY(0) scale(1.08, .9) }
       88.4% { transform: translateY(-16px) scale(.96, 1.06) } 90% { transform: translateY(0) scale(1.06, .93) } 91%, 100% { transform: none }
     }
+    .stand .arm-l { animation: up-l 12s ease-out infinite }
+    .stand .arm-r { animation: up-r 12s ease-out infinite }
+    @keyframes up-l { 0%, 36% { transform: none } 37%, 40% { transform: rotate(112deg) } 41.5%, 86% { transform: none } 87%, 90% { transform: rotate(112deg) } 91.5%, 100% { transform: none } }
+    @keyframes up-r { 0%, 36% { transform: none } 37%, 40% { transform: rotate(-112deg) } 41.5%, 86% { transform: none } 87%, 90% { transform: rotate(-112deg) } 91.5%, 100% { transform: none } }
     .happy { opacity: 0; animation: happy 12s step-end infinite }
     @keyframes happy { 0% { opacity: 0 } 36% { opacity: 1 } 43% { opacity: 0 } 86% { opacity: 1 } 93%, 100% { opacity: 0 } }
     .stand .eyes { animation: eyes 12s step-end infinite }
@@ -41,52 +46,642 @@
 
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
   </style>
-  <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86ccfa"/><stop offset="1" stop-color="#2384d8"/></linearGradient>
-    <linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6fb8"/><stop offset="1" stop-color="#14578f"/></linearGradient>
-  </defs>
   <g class="place">
-    <ellipse cx="70" cy="145" rx="30" ry="4" opacity=".22"/>
+    <g>
+      <defs>
+        <radialGradient id="s2">
+          <stop stop-color="#0a1030" offset="0" stop-opacity="0.5"/>
+          <stop stop-color="#0a1030" offset="0.45" stop-opacity="0.31"/>
+          <stop stop-color="#0a1030" offset="1" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="70" cy="145" rx="42" ry="5" fill="url(#s2)"/>
+      <defs>
+        <radialGradient id="s3">
+          <stop stop-color="#93d8ff" offset="0" stop-opacity="0.8"/>
+          <stop stop-color="#93d8ff" offset="0.45" stop-opacity="0.496"/>
+          <stop stop-color="#93d8ff" offset="1" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="76" cy="145" rx="24" ry="3" fill="url(#s3)"/>
+    </g>
     <g class="turn">
-      <g class="walk"><g class="foot"><ellipse cx="55" cy="139" rx="11" ry="6" fill="url(#foot)"/></g><g class="foot foot-r"><ellipse cx="85" cy="139" rx="11" ry="6" fill="url(#foot)"/></g>
-      <g class="bob">
-        <g class="antenna">
-          <path d="M70 67 C 70 54, 79 52, 82 42" fill="none" stroke="#1b6fb8" stroke-width="3.5" stroke-linecap="round"/>
-          <circle class="glow" cx="83" cy="36" r="11" fill="#67e8f9"/>
-          <circle cx="83" cy="36" r="6.5" fill="#67e8f9"/>
-          <circle cx="81" cy="34" r="2" fill="#fff" opacity=".85"/>
+      <g class="walk">
+        <g class="foot foot-l">
+          <defs>
+            <radialGradient id="w4" gradientUnits="userSpaceOnUse" cx="50.58" cy="133.74" r="26">
+              <stop stop-color="#93d8ff" offset="0"/>
+              <stop stop-color="#429ff5" offset="0.2"/>
+              <stop stop-color="#1f6ad8" offset="0.54"/>
+              <stop stop-color="#1f6ad8" offset="0.86"/>
+              <stop stop-color="#123c98" offset="1"/>
+            </radialGradient>
+            <linearGradient id="w5" gradientUnits="userSpaceOnUse" x1="49.28" y1="134.3" x2="62.28" y2="145.5">
+              <stop stop-color="#123c98" offset="0.25" stop-opacity="0"/>
+              <stop stop-color="#123c98" offset="1" stop-opacity="0.62"/>
+            </linearGradient>
+            <linearGradient id="w6" gradientUnits="userSpaceOnUse" x1="52.92" y1="137.38" x2="66.7" y2="145.22">
+              <stop stop-color="#93f2ff" offset="0.3" stop-opacity="0"/>
+              <stop stop-color="#93f2ff" offset="1" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="w7" gradientUnits="userSpaceOnUse" x1="45.9" y1="131.5" x2="56.3" y2="139.2">
+              <stop stop-color="#ffffff" offset="0" stop-opacity="0.75"/>
+              <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="w8">
+              <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z"/>
+            </clipPath>
+          </defs>
+          <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="url(#w4)"/>
+          <g clip-path="url(#w8)">
+            <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#w5)" stroke-linejoin="round" stroke-width="4.67" opacity="0.7"/>
+            <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#w5)" stroke-linejoin="round" stroke-width="2.1" opacity="0.7"/>
+            <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#w6)" stroke-linejoin="round" stroke-width="0.61" opacity="0.54"/>
+            <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#w7)" stroke-linejoin="round" stroke-width="0.51"/>
+          </g>
+          <defs>
+            <linearGradient id="w9" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#ffffff" offset="0" stop-opacity="0.55"/>
+              <stop stop-color="#ffffff" offset="1" stop-opacity="0.066"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="51" cy="135" rx="4.2" ry="1.7" transform="rotate(-12 51 135)" fill="url(#w9)"/>
         </g>
-        <path d="M70 64 C 96 64, 108 80, 108 104 C 108 128, 96 139, 70 139 C 44 139, 32 128, 32 104 C 32 80, 44 64, 70 64 Z" fill="url(#body)"/>
-        <ellipse cx="70" cy="118" rx="22" ry="15" fill="#fff" opacity=".16"/>
-        <path d="M46 84 C 49 75, 56 70, 64 69" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-        <g class="face">
-          <g class="eyes"><g class="eye "><ellipse cx="56" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="56.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="58.5" cy="95.5" r="1.7" fill="#fff"/></g></g><g class="eye eye-r"><ellipse cx="84" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="84.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="86.5" cy="95.5" r="1.7" fill="#fff"/></g></g></g>
-          <ellipse cx="43.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
-          <ellipse cx="96.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
-          <path d="M64.5 111 Q70 116.5 75.5 111" fill="none" stroke="#1f1b3a" stroke-width="2.6" stroke-linecap="round"/>
+        <g class="foot foot-r">
+          <defs>
+            <radialGradient id="wa" gradientUnits="userSpaceOnUse" cx="80.58" cy="133.74" r="26">
+              <stop stop-color="#93d8ff" offset="0"/>
+              <stop stop-color="#429ff5" offset="0.2"/>
+              <stop stop-color="#1f6ad8" offset="0.54"/>
+              <stop stop-color="#1f6ad8" offset="0.86"/>
+              <stop stop-color="#123c98" offset="1"/>
+            </radialGradient>
+            <linearGradient id="wb" gradientUnits="userSpaceOnUse" x1="79.28" y1="134.3" x2="92.28" y2="145.5">
+              <stop stop-color="#123c98" offset="0.25" stop-opacity="0"/>
+              <stop stop-color="#123c98" offset="1" stop-opacity="0.62"/>
+            </linearGradient>
+            <linearGradient id="wc" gradientUnits="userSpaceOnUse" x1="82.92" y1="137.38" x2="96.7" y2="145.22">
+              <stop stop-color="#93f2ff" offset="0.3" stop-opacity="0"/>
+              <stop stop-color="#93f2ff" offset="1" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="wd" gradientUnits="userSpaceOnUse" x1="75.9" y1="131.5" x2="86.3" y2="139.2">
+              <stop stop-color="#ffffff" offset="0" stop-opacity="0.75"/>
+              <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="we">
+              <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z"/>
+            </clipPath>
+          </defs>
+          <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="url(#wa)"/>
+          <g clip-path="url(#we)">
+            <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#wb)" stroke-linejoin="round" stroke-width="4.67" opacity="0.7"/>
+            <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#wb)" stroke-linejoin="round" stroke-width="2.1" opacity="0.7"/>
+            <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#wc)" stroke-linejoin="round" stroke-width="0.61" opacity="0.54"/>
+            <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#wd)" stroke-linejoin="round" stroke-width="0.51"/>
+          </g>
+          <defs>
+            <linearGradient id="wf" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#ffffff" offset="0" stop-opacity="0.55"/>
+              <stop stop-color="#ffffff" offset="1" stop-opacity="0.066"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="81" cy="135" rx="4.2" ry="1.7" transform="rotate(-12 81 135)" fill="url(#wf)"/>
+        </g>
+        <g class="bob">
+          <g>
+            <g class="arm arm-l">
+              <g transform="rotate(24 30.5 104)">
+                <defs>
+                  <radialGradient id="wg" gradientUnits="userSpaceOnUse" cx="32.52" cy="118.36" r="23.46">
+                    <stop stop-color="#e2f7ff" offset="0"/>
+                    <stop stop-color="#93d8ff" offset="0.24"/>
+                    <stop stop-color="#429ff5" offset="0.66"/>
+                    <stop stop-color="#1f6ad8" offset="1"/>
+                  </radialGradient>
+                  <linearGradient id="wh" gradientUnits="userSpaceOnUse" x1="24.74" y1="99.5" x2="34.1" y2="122.5">
+                    <stop stop-color="#1f6ad8" offset="0" stop-opacity="0.85"/>
+                    <stop stop-color="#1f6ad8" offset="0.5" stop-opacity="0.4"/>
+                    <stop stop-color="#429ff5" offset="1" stop-opacity="0.25"/>
+                  </linearGradient>
+                  <linearGradient id="wi" gradientUnits="userSpaceOnUse" x1="29.06" y1="108.7" x2="36.98" y2="122.5">
+                    <stop stop-color="#ffffff" offset="0.2" stop-opacity="0.12"/>
+                    <stop stop-color="#ffffff" offset="1" stop-opacity="0.95"/>
+                  </linearGradient>
+                  <linearGradient id="wj" gradientUnits="userSpaceOnUse" x1="24.74" y1="99.5" x2="31.94" y2="113.3">
+                    <stop stop-color="#ffffff" offset="0" stop-opacity="0.9"/>
+                    <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="wk">
+                    <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z"/>
+                  </clipPath>
+                </defs>
+                <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="url(#wg)" fill-opacity="0.9"/>
+                <g clip-path="url(#wk)">
+                  <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#wh)" stroke-linejoin="round" stroke-width="4.56" opacity="0.77"/>
+                  <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#wh)" stroke-linejoin="round" stroke-width="2.05" opacity="0.77"/>
+                  <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#wi)" stroke-linejoin="round" stroke-width="1.68" opacity="0.21"/>
+                  <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#wi)" stroke-linejoin="round" stroke-width="0.67" opacity="0.7"/>
+                  <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#wj)" stroke-linejoin="round" stroke-width="0.62"/>
+                </g>
+              </g>
+            </g>
+            <g class="arm arm-r">
+              <g transform="rotate(-24 109.5 104)">
+                <defs>
+                  <radialGradient id="wl" gradientUnits="userSpaceOnUse" cx="111.52" cy="118.36" r="23.46">
+                    <stop stop-color="#e2f7ff" offset="0"/>
+                    <stop stop-color="#93d8ff" offset="0.24"/>
+                    <stop stop-color="#429ff5" offset="0.66"/>
+                    <stop stop-color="#1f6ad8" offset="1"/>
+                  </radialGradient>
+                  <linearGradient id="wm" gradientUnits="userSpaceOnUse" x1="103.74" y1="99.5" x2="113.1" y2="122.5">
+                    <stop stop-color="#1f6ad8" offset="0" stop-opacity="0.85"/>
+                    <stop stop-color="#1f6ad8" offset="0.5" stop-opacity="0.4"/>
+                    <stop stop-color="#429ff5" offset="1" stop-opacity="0.25"/>
+                  </linearGradient>
+                  <linearGradient id="wn" gradientUnits="userSpaceOnUse" x1="108.06" y1="108.7" x2="115.98" y2="122.5">
+                    <stop stop-color="#ffffff" offset="0.2" stop-opacity="0.12"/>
+                    <stop stop-color="#ffffff" offset="1" stop-opacity="0.95"/>
+                  </linearGradient>
+                  <linearGradient id="wo" gradientUnits="userSpaceOnUse" x1="103.74" y1="99.5" x2="110.94" y2="113.3">
+                    <stop stop-color="#ffffff" offset="0" stop-opacity="0.9"/>
+                    <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="wp">
+                    <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z"/>
+                  </clipPath>
+                </defs>
+                <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="url(#wl)" fill-opacity="0.9"/>
+                <g clip-path="url(#wp)">
+                  <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#wm)" stroke-linejoin="round" stroke-width="4.56" opacity="0.77"/>
+                  <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#wm)" stroke-linejoin="round" stroke-width="2.05" opacity="0.77"/>
+                  <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#wn)" stroke-linejoin="round" stroke-width="1.68" opacity="0.21"/>
+                  <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#wn)" stroke-linejoin="round" stroke-width="0.67" opacity="0.7"/>
+                  <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#wo)" stroke-linejoin="round" stroke-width="0.62"/>
+                </g>
+              </g>
+            </g>
+            <defs>
+              <radialGradient id="wr" gradientUnits="userSpaceOnUse" cx="81.2" cy="125.6" r="81.6">
+                <stop stop-color="#e2f7ff" offset="0"/>
+                <stop stop-color="#93d8ff" offset="0.24"/>
+                <stop stop-color="#429ff5" offset="0.66"/>
+                <stop stop-color="#1f6ad8" offset="1"/>
+              </radialGradient>
+              <linearGradient id="ws" gradientUnits="userSpaceOnUse" x1="38" y1="60" x2="90" y2="140">
+                <stop stop-color="#1f6ad8" offset="0" stop-opacity="0.85"/>
+                <stop stop-color="#1f6ad8" offset="0.5" stop-opacity="0.4"/>
+                <stop stop-color="#429ff5" offset="1" stop-opacity="0.25"/>
+              </linearGradient>
+              <linearGradient id="wt" gradientUnits="userSpaceOnUse" x1="62" y1="92" x2="106" y2="140">
+                <stop stop-color="#ffffff" offset="0.2" stop-opacity="0.12"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="wu" gradientUnits="userSpaceOnUse" x1="38" y1="60" x2="78" y2="108">
+                <stop stop-color="#ffffff" offset="0" stop-opacity="0.9"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="wv">
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="url(#wr)" fill-opacity="0.9"/>
+            <g clip-path="url(#wv)">
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="29.45" opacity="0.22"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="24.23" opacity="0.22"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="19.47" opacity="0.22"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="15.2" opacity="0.22"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="11.4" opacity="0.22"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="7.98" opacity="0.22"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ws)" stroke-linejoin="round" stroke-width="4.94" opacity="0.22"/>
+              <defs>
+                <radialGradient id="wq">
+                  <stop stop-color="#e2f7ff" offset="0" stop-opacity="0.5"/>
+                  <stop stop-color="#e2f7ff" offset="0.45" stop-opacity="0.31"/>
+                  <stop stop-color="#e2f7ff" offset="1" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="70" cy="124" rx="31" ry="20" fill="url(#wq)"/>
+              <g fill="#ffffff">
+                <circle cx="93" cy="122" r="2" opacity=".55"/>
+                <circle cx="86" cy="130" r="1.3" opacity=".6"/>
+                <circle cx="98.5" cy="113" r="1.1" opacity=".55"/>
+              </g>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#wt)" stroke-linejoin="round" stroke-width="7" opacity="0.3"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#wt)" stroke-linejoin="round" stroke-width="2.8"/>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#wu)" stroke-linejoin="round" stroke-width="2.6"/>
+            </g>
+            <defs>
+              <linearGradient id="ww" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffffff" offset="0" stop-opacity="1"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0.12"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="49.5" cy="74.5" rx="12.5" ry="5.6" transform="rotate(-36 49.5 74.5)" fill="url(#ww)"/>
+            <ellipse cx="36.4" cy="90.5" rx="1.7" ry="3.2" transform="rotate(14 36.4 90.5)" fill="#ffffff" opacity="0.7"/>
+            <g class="face">
+              <g class="eyes">
+                <defs>
+                  <linearGradient id="wx" gradientUnits="userSpaceOnUse" x1="54.5" y1="83.4" x2="54.5" y2="110.6">
+                    <stop stop-color="#e3e9f8" offset="0"/>
+                    <stop stop-color="#ffffff" offset="0.4"/>
+                    <stop stop-color="#ffffff" offset="1"/>
+                  </linearGradient>
+                  <radialGradient id="wy" gradientUnits="userSpaceOnUse" cx="55.1" cy="102.98" r="12.53">
+                    <stop stop-color="#7fe6ff" offset="0"/>
+                    <stop stop-color="#3b5bd8" offset="0.42"/>
+                    <stop stop-color="#17133a" offset="0.86"/>
+                    <stop stop-color="#17133a" offset="1"/>
+                  </radialGradient>
+                  <linearGradient id="w10" gradientUnits="userSpaceOnUse" x1="54.5" y1="83.4" x2="54.5" y2="95.64">
+                    <stop stop-color="#1b2350" offset="0" stop-opacity="0.26"/>
+                    <stop stop-color="#1b2350" offset="1" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="wz">
+                    <ellipse cx="54.5" cy="97" rx="11.6" ry="13.6"/>
+                  </clipPath>
+                </defs>
+                <g class="eye eye-l">
+                  <ellipse cx="54.8" cy="97.5" rx="12.7" ry="14.7" fill="#123c98" opacity="0.3"/>
+                  <ellipse cx="54.5" cy="97" rx="11.6" ry="13.6" fill="url(#wx)"/>
+                  <g clip-path="url(#wz)">
+                    <g class="pupil">
+                      <circle cx="55.1" cy="97.8" r="8.35" fill="url(#wy)"/>
+                      <ellipse cx="55.1" cy="97.13" rx="4.68" ry="5.01" fill="#0d0b22"/>
+                      <circle cx="52.09" cy="94.29" r="2.76" fill="#ffffff"/>
+                      <circle cx="58.61" cy="101.14" r="1.25" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                    <ellipse cx="54.5" cy="97" rx="11.6" ry="13.6" fill="url(#w10)"/>
+                  </g>
+                </g>
+                <defs>
+                  <linearGradient id="w11" gradientUnits="userSpaceOnUse" x1="85.5" y1="83.4" x2="85.5" y2="110.6">
+                    <stop stop-color="#e3e9f8" offset="0"/>
+                    <stop stop-color="#ffffff" offset="0.4"/>
+                    <stop stop-color="#ffffff" offset="1"/>
+                  </linearGradient>
+                  <radialGradient id="w12" gradientUnits="userSpaceOnUse" cx="86.1" cy="102.98" r="12.53">
+                    <stop stop-color="#7fe6ff" offset="0"/>
+                    <stop stop-color="#3b5bd8" offset="0.42"/>
+                    <stop stop-color="#17133a" offset="0.86"/>
+                    <stop stop-color="#17133a" offset="1"/>
+                  </radialGradient>
+                  <linearGradient id="w14" gradientUnits="userSpaceOnUse" x1="85.5" y1="83.4" x2="85.5" y2="95.64">
+                    <stop stop-color="#1b2350" offset="0" stop-opacity="0.26"/>
+                    <stop stop-color="#1b2350" offset="1" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="w13">
+                    <ellipse cx="85.5" cy="97" rx="11.6" ry="13.6"/>
+                  </clipPath>
+                </defs>
+                <g class="eye eye-r">
+                  <ellipse cx="85.8" cy="97.5" rx="12.7" ry="14.7" fill="#123c98" opacity="0.3"/>
+                  <ellipse cx="85.5" cy="97" rx="11.6" ry="13.6" fill="url(#w11)"/>
+                  <g clip-path="url(#w13)">
+                    <g class="pupil">
+                      <circle cx="86.1" cy="97.8" r="8.35" fill="url(#w12)"/>
+                      <ellipse cx="86.1" cy="97.13" rx="4.68" ry="5.01" fill="#0d0b22"/>
+                      <circle cx="83.09" cy="94.29" r="2.76" fill="#ffffff"/>
+                      <circle cx="89.61" cy="101.14" r="1.25" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                    <ellipse cx="85.5" cy="97" rx="11.6" ry="13.6" fill="url(#w14)"/>
+                  </g>
+                </g>
+              </g>
+              <g>
+                <defs>
+                  <radialGradient id="w15">
+                    <stop stop-color="#ff6fae" offset="0" stop-opacity="0.75"/>
+                    <stop stop-color="#ff6fae" offset="0.45" stop-opacity="0.46499999999999997"/>
+                    <stop stop-color="#ff6fae" offset="1" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="41.5" cy="112.5" rx="8" ry="5.4" fill="url(#w15)"/>
+                <defs>
+                  <radialGradient id="w16">
+                    <stop stop-color="#ff6fae" offset="0" stop-opacity="0.75"/>
+                    <stop stop-color="#ff6fae" offset="0.45" stop-opacity="0.46499999999999997"/>
+                    <stop stop-color="#ff6fae" offset="1" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="98.5" cy="112.5" rx="8" ry="5.4" fill="url(#w16)"/>
+              </g>
+              <path fill="none" stroke="#1f1b3a" stroke-width="2.8" stroke-linecap="round" d="M63.5 113.5 Q70 120.5 76.5 113.5"/>
+            </g>
+          </g>
         </g>
       </g>
-      </g>
-      <g class="stand"><g class="jump"><g class="foot"><ellipse cx="55" cy="139" rx="11" ry="6" fill="url(#foot)"/></g><g class="foot foot-r"><ellipse cx="85" cy="139" rx="11" ry="6" fill="url(#foot)"/></g>
-      <g class="bob">
-        <g class="antenna">
-          <path d="M70 67 C 70 54, 79 52, 82 42" fill="none" stroke="#1b6fb8" stroke-width="3.5" stroke-linecap="round"/>
-          <circle class="glow" cx="83" cy="36" r="11" fill="#67e8f9"/>
-          <circle cx="83" cy="36" r="6.5" fill="#67e8f9"/>
-          <circle cx="81" cy="34" r="2" fill="#fff" opacity=".85"/>
+      <g class="stand">
+        <g class="jump">
+          <g class="foot foot-l">
+            <defs>
+              <radialGradient id="s4" gradientUnits="userSpaceOnUse" cx="50.58" cy="133.74" r="26">
+                <stop stop-color="#93d8ff" offset="0"/>
+                <stop stop-color="#429ff5" offset="0.2"/>
+                <stop stop-color="#1f6ad8" offset="0.54"/>
+                <stop stop-color="#1f6ad8" offset="0.86"/>
+                <stop stop-color="#123c98" offset="1"/>
+              </radialGradient>
+              <linearGradient id="s5" gradientUnits="userSpaceOnUse" x1="49.28" y1="134.3" x2="62.28" y2="145.5">
+                <stop stop-color="#123c98" offset="0.25" stop-opacity="0"/>
+                <stop stop-color="#123c98" offset="1" stop-opacity="0.62"/>
+              </linearGradient>
+              <linearGradient id="s6" gradientUnits="userSpaceOnUse" x1="52.92" y1="137.38" x2="66.7" y2="145.22">
+                <stop stop-color="#93f2ff" offset="0.3" stop-opacity="0"/>
+                <stop stop-color="#93f2ff" offset="1" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="s7" gradientUnits="userSpaceOnUse" x1="45.9" y1="131.5" x2="56.3" y2="139.2">
+                <stop stop-color="#ffffff" offset="0" stop-opacity="0.75"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="s8">
+                <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z"/>
+              </clipPath>
+            </defs>
+            <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="url(#s4)"/>
+            <g clip-path="url(#s8)">
+              <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#s5)" stroke-linejoin="round" stroke-width="4.67" opacity="0.7"/>
+              <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#s5)" stroke-linejoin="round" stroke-width="2.1" opacity="0.7"/>
+              <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#s6)" stroke-linejoin="round" stroke-width="0.61" opacity="0.54"/>
+              <path d="M42 138.5A13 7 0 1 1 68 138.5A13 7 0 1 1 42 138.5Z" fill="none" stroke="url(#s7)" stroke-linejoin="round" stroke-width="0.51"/>
+            </g>
+            <defs>
+              <linearGradient id="s9" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffffff" offset="0" stop-opacity="0.55"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0.066"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="51" cy="135" rx="4.2" ry="1.7" transform="rotate(-12 51 135)" fill="url(#s9)"/>
+          </g>
+          <g class="foot foot-r">
+            <defs>
+              <radialGradient id="sa" gradientUnits="userSpaceOnUse" cx="80.58" cy="133.74" r="26">
+                <stop stop-color="#93d8ff" offset="0"/>
+                <stop stop-color="#429ff5" offset="0.2"/>
+                <stop stop-color="#1f6ad8" offset="0.54"/>
+                <stop stop-color="#1f6ad8" offset="0.86"/>
+                <stop stop-color="#123c98" offset="1"/>
+              </radialGradient>
+              <linearGradient id="sb" gradientUnits="userSpaceOnUse" x1="79.28" y1="134.3" x2="92.28" y2="145.5">
+                <stop stop-color="#123c98" offset="0.25" stop-opacity="0"/>
+                <stop stop-color="#123c98" offset="1" stop-opacity="0.62"/>
+              </linearGradient>
+              <linearGradient id="sc" gradientUnits="userSpaceOnUse" x1="82.92" y1="137.38" x2="96.7" y2="145.22">
+                <stop stop-color="#93f2ff" offset="0.3" stop-opacity="0"/>
+                <stop stop-color="#93f2ff" offset="1" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="sd" gradientUnits="userSpaceOnUse" x1="75.9" y1="131.5" x2="86.3" y2="139.2">
+                <stop stop-color="#ffffff" offset="0" stop-opacity="0.75"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="se">
+                <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z"/>
+              </clipPath>
+            </defs>
+            <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="url(#sa)"/>
+            <g clip-path="url(#se)">
+              <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#sb)" stroke-linejoin="round" stroke-width="4.67" opacity="0.7"/>
+              <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#sb)" stroke-linejoin="round" stroke-width="2.1" opacity="0.7"/>
+              <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#sc)" stroke-linejoin="round" stroke-width="0.61" opacity="0.54"/>
+              <path d="M72 138.5A13 7 0 1 1 98 138.5A13 7 0 1 1 72 138.5Z" fill="none" stroke="url(#sd)" stroke-linejoin="round" stroke-width="0.51"/>
+            </g>
+            <defs>
+              <linearGradient id="sf" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffffff" offset="0" stop-opacity="0.55"/>
+                <stop stop-color="#ffffff" offset="1" stop-opacity="0.066"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="81" cy="135" rx="4.2" ry="1.7" transform="rotate(-12 81 135)" fill="url(#sf)"/>
+          </g>
+          <g class="bob">
+            <g>
+              <g class="arm arm-l">
+                <g transform="rotate(24 30.5 104)">
+                  <defs>
+                    <radialGradient id="sg" gradientUnits="userSpaceOnUse" cx="32.52" cy="118.36" r="23.46">
+                      <stop stop-color="#e2f7ff" offset="0"/>
+                      <stop stop-color="#93d8ff" offset="0.24"/>
+                      <stop stop-color="#429ff5" offset="0.66"/>
+                      <stop stop-color="#1f6ad8" offset="1"/>
+                    </radialGradient>
+                    <linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="24.74" y1="99.5" x2="34.1" y2="122.5">
+                      <stop stop-color="#1f6ad8" offset="0" stop-opacity="0.85"/>
+                      <stop stop-color="#1f6ad8" offset="0.5" stop-opacity="0.4"/>
+                      <stop stop-color="#429ff5" offset="1" stop-opacity="0.25"/>
+                    </linearGradient>
+                    <linearGradient id="si" gradientUnits="userSpaceOnUse" x1="29.06" y1="108.7" x2="36.98" y2="122.5">
+                      <stop stop-color="#ffffff" offset="0.2" stop-opacity="0.12"/>
+                      <stop stop-color="#ffffff" offset="1" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="sj" gradientUnits="userSpaceOnUse" x1="24.74" y1="99.5" x2="31.94" y2="113.3">
+                      <stop stop-color="#ffffff" offset="0" stop-opacity="0.9"/>
+                      <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="sk">
+                      <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="url(#sg)" fill-opacity="0.9"/>
+                  <g clip-path="url(#sk)">
+                    <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#sh)" stroke-linejoin="round" stroke-width="4.56" opacity="0.77"/>
+                    <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#sh)" stroke-linejoin="round" stroke-width="2.05" opacity="0.77"/>
+                    <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#si)" stroke-linejoin="round" stroke-width="1.68" opacity="0.21"/>
+                    <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#si)" stroke-linejoin="round" stroke-width="0.67" opacity="0.7"/>
+                    <path d="M23.3 111A7.2 11.5 0 1 1 37.7 111A7.2 11.5 0 1 1 23.3 111Z" fill="none" stroke="url(#sj)" stroke-linejoin="round" stroke-width="0.62"/>
+                  </g>
+                </g>
+              </g>
+              <g class="arm arm-r">
+                <g transform="rotate(-24 109.5 104)">
+                  <defs>
+                    <radialGradient id="sl" gradientUnits="userSpaceOnUse" cx="111.52" cy="118.36" r="23.46">
+                      <stop stop-color="#e2f7ff" offset="0"/>
+                      <stop stop-color="#93d8ff" offset="0.24"/>
+                      <stop stop-color="#429ff5" offset="0.66"/>
+                      <stop stop-color="#1f6ad8" offset="1"/>
+                    </radialGradient>
+                    <linearGradient id="sm" gradientUnits="userSpaceOnUse" x1="103.74" y1="99.5" x2="113.1" y2="122.5">
+                      <stop stop-color="#1f6ad8" offset="0" stop-opacity="0.85"/>
+                      <stop stop-color="#1f6ad8" offset="0.5" stop-opacity="0.4"/>
+                      <stop stop-color="#429ff5" offset="1" stop-opacity="0.25"/>
+                    </linearGradient>
+                    <linearGradient id="sn" gradientUnits="userSpaceOnUse" x1="108.06" y1="108.7" x2="115.98" y2="122.5">
+                      <stop stop-color="#ffffff" offset="0.2" stop-opacity="0.12"/>
+                      <stop stop-color="#ffffff" offset="1" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="so" gradientUnits="userSpaceOnUse" x1="103.74" y1="99.5" x2="110.94" y2="113.3">
+                      <stop stop-color="#ffffff" offset="0" stop-opacity="0.9"/>
+                      <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="sp">
+                      <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="url(#sl)" fill-opacity="0.9"/>
+                  <g clip-path="url(#sp)">
+                    <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#sm)" stroke-linejoin="round" stroke-width="4.56" opacity="0.77"/>
+                    <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#sm)" stroke-linejoin="round" stroke-width="2.05" opacity="0.77"/>
+                    <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#sn)" stroke-linejoin="round" stroke-width="1.68" opacity="0.21"/>
+                    <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#sn)" stroke-linejoin="round" stroke-width="0.67" opacity="0.7"/>
+                    <path d="M102.3 111A7.2 11.5 0 1 1 116.7 111A7.2 11.5 0 1 1 102.3 111Z" fill="none" stroke="url(#so)" stroke-linejoin="round" stroke-width="0.62"/>
+                  </g>
+                </g>
+              </g>
+              <defs>
+                <radialGradient id="sr" gradientUnits="userSpaceOnUse" cx="81.2" cy="125.6" r="81.6">
+                  <stop stop-color="#e2f7ff" offset="0"/>
+                  <stop stop-color="#93d8ff" offset="0.24"/>
+                  <stop stop-color="#429ff5" offset="0.66"/>
+                  <stop stop-color="#1f6ad8" offset="1"/>
+                </radialGradient>
+                <linearGradient id="ss" gradientUnits="userSpaceOnUse" x1="38" y1="60" x2="90" y2="140">
+                  <stop stop-color="#1f6ad8" offset="0" stop-opacity="0.85"/>
+                  <stop stop-color="#1f6ad8" offset="0.5" stop-opacity="0.4"/>
+                  <stop stop-color="#429ff5" offset="1" stop-opacity="0.25"/>
+                </linearGradient>
+                <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="62" y1="92" x2="106" y2="140">
+                  <stop stop-color="#ffffff" offset="0.2" stop-opacity="0.12"/>
+                  <stop stop-color="#ffffff" offset="1" stop-opacity="0.95"/>
+                </linearGradient>
+                <linearGradient id="su" gradientUnits="userSpaceOnUse" x1="38" y1="60" x2="78" y2="108">
+                  <stop stop-color="#ffffff" offset="0" stop-opacity="0.9"/>
+                  <stop stop-color="#ffffff" offset="1" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="sv">
+                  <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z"/>
+                </clipPath>
+              </defs>
+              <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="url(#sr)" fill-opacity="0.9"/>
+              <g clip-path="url(#sv)">
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="29.45" opacity="0.22"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="24.23" opacity="0.22"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="19.47" opacity="0.22"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="15.2" opacity="0.22"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="11.4" opacity="0.22"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="7.98" opacity="0.22"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#ss)" stroke-linejoin="round" stroke-width="4.94" opacity="0.22"/>
+                <defs>
+                  <radialGradient id="sq">
+                    <stop stop-color="#e2f7ff" offset="0" stop-opacity="0.5"/>
+                    <stop stop-color="#e2f7ff" offset="0.45" stop-opacity="0.31"/>
+                    <stop stop-color="#e2f7ff" offset="1" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="70" cy="124" rx="31" ry="20" fill="url(#sq)"/>
+                <g fill="#ffffff">
+                  <circle cx="93" cy="122" r="2" opacity=".55"/>
+                  <circle cx="86" cy="130" r="1.3" opacity=".6"/>
+                  <circle cx="98.5" cy="113" r="1.1" opacity=".55"/>
+                </g>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#st)" stroke-linejoin="round" stroke-width="7" opacity="0.3"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#st)" stroke-linejoin="round" stroke-width="2.8"/>
+                <path d="M70 60 C 95 60, 110 78, 110 104 C 110 128.5, 96 139.5, 70 139.5 C 44 139.5, 30 128.5, 30 104 C 30 78, 45 60, 70 60 Z" fill="none" stroke="url(#su)" stroke-linejoin="round" stroke-width="2.6"/>
+              </g>
+              <defs>
+                <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#ffffff" offset="0" stop-opacity="1"/>
+                  <stop stop-color="#ffffff" offset="1" stop-opacity="0.12"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="49.5" cy="74.5" rx="12.5" ry="5.6" transform="rotate(-36 49.5 74.5)" fill="url(#sw)"/>
+              <ellipse cx="36.4" cy="90.5" rx="1.7" ry="3.2" transform="rotate(14 36.4 90.5)" fill="#ffffff" opacity="0.7"/>
+              <g class="face">
+                <g class="eyes">
+                  <defs>
+                    <linearGradient id="sx" gradientUnits="userSpaceOnUse" x1="54.5" y1="83.4" x2="54.5" y2="110.6">
+                      <stop stop-color="#e3e9f8" offset="0"/>
+                      <stop stop-color="#ffffff" offset="0.4"/>
+                      <stop stop-color="#ffffff" offset="1"/>
+                    </linearGradient>
+                    <radialGradient id="sy" gradientUnits="userSpaceOnUse" cx="55.1" cy="102.98" r="12.53">
+                      <stop stop-color="#7fe6ff" offset="0"/>
+                      <stop stop-color="#3b5bd8" offset="0.42"/>
+                      <stop stop-color="#17133a" offset="0.86"/>
+                      <stop stop-color="#17133a" offset="1"/>
+                    </radialGradient>
+                    <linearGradient id="s10" gradientUnits="userSpaceOnUse" x1="54.5" y1="83.4" x2="54.5" y2="95.64">
+                      <stop stop-color="#1b2350" offset="0" stop-opacity="0.26"/>
+                      <stop stop-color="#1b2350" offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="sz">
+                      <ellipse cx="54.5" cy="97" rx="11.6" ry="13.6"/>
+                    </clipPath>
+                  </defs>
+                  <g class="eye eye-l">
+                    <ellipse cx="54.8" cy="97.5" rx="12.7" ry="14.7" fill="#123c98" opacity="0.3"/>
+                    <ellipse cx="54.5" cy="97" rx="11.6" ry="13.6" fill="url(#sx)"/>
+                    <g clip-path="url(#sz)">
+                      <g class="pupil">
+                        <circle cx="55.1" cy="97.8" r="8.35" fill="url(#sy)"/>
+                        <ellipse cx="55.1" cy="97.13" rx="4.68" ry="5.01" fill="#0d0b22"/>
+                        <circle cx="52.09" cy="94.29" r="2.76" fill="#ffffff"/>
+                        <circle cx="58.61" cy="101.14" r="1.25" fill="#ffffff" opacity="0.85"/>
+                      </g>
+                      <ellipse cx="54.5" cy="97" rx="11.6" ry="13.6" fill="url(#s10)"/>
+                    </g>
+                  </g>
+                  <defs>
+                    <linearGradient id="s11" gradientUnits="userSpaceOnUse" x1="85.5" y1="83.4" x2="85.5" y2="110.6">
+                      <stop stop-color="#e3e9f8" offset="0"/>
+                      <stop stop-color="#ffffff" offset="0.4"/>
+                      <stop stop-color="#ffffff" offset="1"/>
+                    </linearGradient>
+                    <radialGradient id="s12" gradientUnits="userSpaceOnUse" cx="86.1" cy="102.98" r="12.53">
+                      <stop stop-color="#7fe6ff" offset="0"/>
+                      <stop stop-color="#3b5bd8" offset="0.42"/>
+                      <stop stop-color="#17133a" offset="0.86"/>
+                      <stop stop-color="#17133a" offset="1"/>
+                    </radialGradient>
+                    <linearGradient id="s14" gradientUnits="userSpaceOnUse" x1="85.5" y1="83.4" x2="85.5" y2="95.64">
+                      <stop stop-color="#1b2350" offset="0" stop-opacity="0.26"/>
+                      <stop stop-color="#1b2350" offset="1" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="s13">
+                      <ellipse cx="85.5" cy="97" rx="11.6" ry="13.6"/>
+                    </clipPath>
+                  </defs>
+                  <g class="eye eye-r">
+                    <ellipse cx="85.8" cy="97.5" rx="12.7" ry="14.7" fill="#123c98" opacity="0.3"/>
+                    <ellipse cx="85.5" cy="97" rx="11.6" ry="13.6" fill="url(#s11)"/>
+                    <g clip-path="url(#s13)">
+                      <g class="pupil">
+                        <circle cx="86.1" cy="97.8" r="8.35" fill="url(#s12)"/>
+                        <ellipse cx="86.1" cy="97.13" rx="4.68" ry="5.01" fill="#0d0b22"/>
+                        <circle cx="83.09" cy="94.29" r="2.76" fill="#ffffff"/>
+                        <circle cx="89.61" cy="101.14" r="1.25" fill="#ffffff" opacity="0.85"/>
+                      </g>
+                      <ellipse cx="85.5" cy="97" rx="11.6" ry="13.6" fill="url(#s14)"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="happy" fill="none" stroke="#1f1b3a" stroke-width="2.8" stroke-linecap="round">
+                  <path d="M45 101 Q54.5 89.5 64 101"/>
+                  <path d="M76 101 Q85.5 89.5 95 101"/>
+                </g>
+                <g>
+                  <defs>
+                    <radialGradient id="s15">
+                      <stop stop-color="#ff6fae" offset="0" stop-opacity="0.75"/>
+                      <stop stop-color="#ff6fae" offset="0.45" stop-opacity="0.46499999999999997"/>
+                      <stop stop-color="#ff6fae" offset="1" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="41.5" cy="112.5" rx="8" ry="5.4" fill="url(#s15)"/>
+                  <defs>
+                    <radialGradient id="s16">
+                      <stop stop-color="#ff6fae" offset="0" stop-opacity="0.75"/>
+                      <stop stop-color="#ff6fae" offset="0.45" stop-opacity="0.46499999999999997"/>
+                      <stop stop-color="#ff6fae" offset="1" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="98.5" cy="112.5" rx="8" ry="5.4" fill="url(#s16)"/>
+                </g>
+                <path fill="none" stroke="#1f1b3a" stroke-width="2.8" stroke-linecap="round" d="M63.5 113.5 Q70 120.5 76.5 113.5"/>
+              </g>
+            </g>
+          </g>
         </g>
-        <path d="M70 64 C 96 64, 108 80, 108 104 C 108 128, 96 139, 70 139 C 44 139, 32 128, 32 104 C 32 80, 44 64, 70 64 Z" fill="url(#body)"/>
-        <ellipse cx="70" cy="118" rx="22" ry="15" fill="#fff" opacity=".16"/>
-        <path d="M46 84 C 49 75, 56 70, 64 69" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-        <g class="face">
-          <g class="eyes"><g class="eye "><ellipse cx="56" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="56.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="58.5" cy="95.5" r="1.7" fill="#fff"/></g></g><g class="eye eye-r"><ellipse cx="84" cy="97" rx="9.5" ry="11.5" fill="#fff"/><g class="pupil"><circle cx="84.5" cy="98" r="5.2" fill="#1f1b3a"/><circle cx="86.5" cy="95.5" r="1.7" fill="#fff"/></g></g></g>
-          <path class="happy" d="M48 100 Q56 91 64 100 M76 100 Q84 91 92 100" fill="none" stroke="#1f1b3a" stroke-width="2.6" stroke-linecap="round"/>
-          <ellipse cx="43.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
-          <ellipse cx="96.5" cy="110" rx="5.5" ry="3.4" fill="#ff9ecb" opacity=".55"/>
-          <path d="M64.5 111 Q70 116.5 75.5 111" fill="none" stroke="#1f1b3a" stroke-width="2.6" stroke-linecap="round"/>
-        </g>
       </g>
-      </g></g>
     </g>
   </g>
 </svg>

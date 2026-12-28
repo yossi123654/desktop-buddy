@@ -3,7 +3,7 @@
 /** What the character's body is doing. */
 export type Motion = 'idle' | 'walk' | 'sleep' | 'busy' | 'drag' | 'fall';
 
-/** What the character's "mind" is doing. Shown by the antenna light and face. */
+/** What the character's "mind" is doing. Shown by the face and the signs beside the head. */
 export type Activity = 'none' | 'listening' | 'thinking' | 'talking' | 'asking' | 'done';
 
 export interface PetView {

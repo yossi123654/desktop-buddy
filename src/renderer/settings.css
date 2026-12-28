@@ -522,55 +522,74 @@ input.name {
   height: 20px;
 }
 
-/* Zuzu in a colour, drawn with CSS: a round body and two eyes */
+/* Zuzu in a colour, drawn with CSS: a round glass body with a highlight, and two eyes */
 .blob {
   position: relative;
   display: block;
   width: 50px;
-  height: 46px;
-  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
-  background: linear-gradient(180deg, var(--b-top), var(--b-bottom));
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+  height: 47px;
+  border-radius: 50% 50% 47% 47% / 56% 56% 44% 44%;
+  background:
+    radial-gradient(ellipse 9px 4px at 33% 15%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.35) 90%, transparent),
+    radial-gradient(circle 48px at 62% 84%, var(--b-hi), var(--b-top) 24%, var(--b-mid) 66%, var(--b-low));
+  box-shadow:
+    inset 0 0 0 1.2px rgba(255, 255, 255, 0.5),
+    inset 0 2px 7px var(--b-low);
 }
 .blob::before,
 .blob::after {
   content: '';
   position: absolute;
   top: 14px;
-  width: 10px;
-  height: 12px;
+  width: 14px;
+  height: 16px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 62%, #1f1b3a 0 2.8px, #ffffff 3.3px);
+  background:
+    radial-gradient(circle 1.6px at 40% 42%, #ffffff 90%, transparent),
+    radial-gradient(circle 4.8px at 54% 56%, #17133a 45%, #3b5bd8 94%, transparent),
+    #ffffff;
 }
 .blob::before {
-  left: 12px;
+  left: 9px;
 }
 .blob::after {
-  right: 12px;
+  right: 9px;
 }
 .theme-sky {
-  --b-top: #86ccfa;
-  --b-bottom: #2384d8;
+  --b-hi: #e2f7ff;
+  --b-top: #93d8ff;
+  --b-mid: #429ff5;
+  --b-low: #1f6ad8;
 }
 .theme-purple {
-  --b-top: #a596ff;
-  --b-bottom: #5b46e0;
+  --b-hi: #f1ebff;
+  --b-top: #c3afff;
+  --b-mid: #8166f5;
+  --b-low: #5738d6;
 }
 .theme-mint {
-  --b-top: #86e8c4;
-  --b-bottom: #1fa97f;
+  --b-hi: #e6fff5;
+  --b-top: #97f2d0;
+  --b-mid: #35c99c;
+  --b-low: #11977a;
 }
 .theme-sunset {
-  --b-top: #ffc08a;
-  --b-bottom: #f0702a;
+  --b-hi: #fff1dc;
+  --b-top: #ffc787;
+  --b-mid: #fc8742;
+  --b-low: #e2532a;
 }
 .theme-bubblegum {
-  --b-top: #ffb8dc;
-  --b-bottom: #e0498f;
+  --b-hi: #fff1f8;
+  --b-top: #ffc0df;
+  --b-mid: #f774b1;
+  --b-low: #d8418e;
 }
 .theme-sunny {
-  --b-top: #fde68a;
-  --b-bottom: #e5a90c;
+  --b-hi: #fffce4;
+  --b-top: #ffea8c;
+  --b-mid: #f9c531;
+  --b-low: #df9510;
 }
 
 /* ---------- shortcuts ---------- */

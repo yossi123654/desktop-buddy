@@ -43,7 +43,7 @@ For Groq, Claude and GPT, paste the key in **Settings › General** and press **
 
 ### Or install it like an app
 
-`npm run dist` makes an installer, `release\Desktop Buddy Setup 0.3.0.exe` (about 196 MB, without the built-in brain's 2.5 GB, which downloads on first use; the number is the `version` in `package.json`). Run it on any Windows 10 or 11 PC: it installs for your user only (no admin prompt) into `%LOCALAPPDATA%\Programs\desktop-buddy`, adds Start menu and desktop shortcuts, and starts the buddy. Node.js is not needed there.
+`npm run dist` makes an installer, `release\Desktop Buddy Setup 0.4.0.exe` (about 197 MB, without the built-in brain's 2.5 GB, which downloads on first use; the number is the `version` in `package.json`). Run it on any Windows 10 or 11 PC: it installs for your user only (no admin prompt) into `%LOCALAPPDATA%\Programs\desktop-buddy`, adds Start menu and desktop shortcuts, and starts the buddy. Node.js is not needed there.
 
 - The installer is not signed, so Windows SmartScreen says "Windows protected your PC" the first time. Choose **More info › Run anyway**.
 - The first time, it offers the same download (or asks for a key, if you choose another brain). The installed app keeps its settings file in its data folder, `%APPDATA%\desktop-buddy\.env`, not in the project folder.
@@ -67,7 +67,7 @@ For Groq, Claude and GPT, paste the key in **Settings › General** and press **
 | **Copy** under a reply | Copies the reply as plain text |
 | `Esc` | Hides the bubble |
 
-The antenna light shows what it is doing: cyan resting, green listening, amber thinking, pink talking, orange waiting for your answer. A `!` means it finished while the bubble was closed. It falls asleep after a few minutes alone.
+You can see what it is doing: green sound waves while it listens, dots while it thinks, a moving mouth while it talks, and a `?` when it waits for your answer. A `!` means it finished while the bubble was closed. It falls asleep after a few minutes alone.
 
 ## What it can do
 
@@ -148,7 +148,7 @@ Right-click the character › **Character** to pick a look, or open **Settings �
 
 The choice is saved in `choices.json` in the app's data folder (`%APPDATA%\desktop-buddy`).
 
-**Character › Choose a picture…** (in Settings, the **Choose a picture…** tile) lets you pick a PNG, JPG, GIF or WebP (up to 8 MB). It replaces Zuzu on the desktop and still breathes, walks, sleeps and falls; the face animations and the antenna light are Zuzu's own, so they go away. A picture with a transparent background looks best. The same goes for the ready-made characters. Pick a Zuzu colour to switch back; your picture stays in the list as **My picture**.
+**Character › Choose a picture…** (in Settings, the **Choose a picture…** tile) lets you pick a PNG, JPG, GIF or WebP (up to 8 MB). It replaces Zuzu on the desktop and still breathes, walks, sleeps and falls; the face animations and the arms are Zuzu's own, so they go away. The signs beside the head (sound waves, dots, `?` and `!`) stay. A picture with a transparent background looks best. The same goes for the ready-made characters, which blink as well. Pick a Zuzu colour to switch back; your picture stays in the list as **My picture**.
 
 Right-click › **Walking** (or **Settings › Character**) chooses how it moves: wander around, go to the left or right side and stay, or stand still. This choice is saved too.
 
