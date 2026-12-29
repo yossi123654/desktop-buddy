@@ -1,23 +1,33 @@
-# Desktop Buddy
-
-[![Build](https://github.com/yossi123654/desktop-buddy/actions/workflows/build.yml/badge.svg)](https://github.com/yossi123654/desktop-buddy/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-<p>
-  <img src="assets/icon.svg" width="120" alt="Zuzu, the Desktop Buddy character">
-  <img src="docs/zuzu.svg" width="320" alt="Zuzu walking back and forth, stopping to hop">
+<p align="center">
+  <a href="https://huggingface.co/spaces/yossi123654/desktop-buddy">
+    <picture>
+      <source media="(max-width: 600px)" srcset="docs/hero-phone.svg">
+      <img src="docs/hero.svg" width="100%" alt="Zuzu lives on your Windows desktop. Ask for anything, by typing or speaking. It asks you before it touches your computer.">
+    </picture>
+  </a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/yossi123654/desktop-buddy/releases/latest/download/Desktop-Buddy-Setup.exe"><img src="docs/button-download.svg" height="60" alt="Download for Windows"></a>
+  <a href="https://huggingface.co/spaces/yossi123654/desktop-buddy"><img src="docs/button-meet.svg" height="60" alt="Meet Zuzu in your browser"></a>
+</p>
+
+<h1 align="center">Desktop Buddy</h1>
 
 A small animated character that lives on your Windows desktop. Click it (or press a hotkey), ask it anything by typing or speaking, and it can do things on your PC: run commands, open apps and pages, read and write files, and (with Claude or GPT) look at your screen and search the web. It asks before it acts.
 
 It thinks with a free brain that runs on your own computer, or with Groq, Claude or GPT if you choose one of those in Settings.
 
-[![Download for Windows](https://img.shields.io/badge/Download-for_Windows-D9582B?style=for-the-badge)](https://github.com/yossi123654/desktop-buddy/releases/latest/download/Desktop-Buddy-Setup.exe) [![Meet Zuzu in your browser](https://img.shields.io/badge/Meet_Zuzu-in_your_browser-3B1A14?style=for-the-badge)](https://huggingface.co/spaces/yossi123654/desktop-buddy)
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/app-phone.webp">
+    <img src="docs/app.webp" width="100%" alt="The app in its dark look. In the chat bubble, Zuzu has set a reminder and asks before it runs a command. Beside it, the Settings window shows Zuzu's six colours and the other characters.">
+  </picture>
+</p>
 
 This is a first working version, built to be read and extended. It is open source, and [contributions are welcome](CONTRIBUTING.md).
 
-<p align="center">
-  <img src="docs/screenshot.png" width="400" alt="Zuzu, a small orange character, under its chat bubble. It has set a reminder and answered a question about French.">
-</p>
+[![Build](https://img.shields.io/github/actions/workflow/status/yossi123654/desktop-buddy/build.yml?branch=main&label=build&labelColor=34110f)](https://github.com/yossi123654/desktop-buddy/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-b5623a?labelColor=34110f)](LICENSE)
 
 ## Download
 
@@ -158,6 +168,10 @@ Right-click › **Listen for "Zuzu"** (or the switch in **Settings › Voice and
 
 ## Your own character
 
+<p align="center">
+  <img src="docs/looks.svg" width="100%" alt="Zuzu, the cat, the robot, the ghost, the penguin and the frog side by side">
+</p>
+
 Right-click the character › **Character** to pick a look, or open **Settings › Character** to see them all side by side:
 
 - **Zuzu** in Sunset (the default), Sky blue, Purple, Mint, Bubblegum or Sunny, with all its animations.
@@ -259,7 +273,7 @@ The character is the SVG in `src/renderer/pet.html`. Its states are CSS classes 
 
 Desktop Buddy is free. If it makes your day a little easier, you can buy me a beer.
 
-[![Buy me a beer](https://img.shields.io/badge/Buy_me_a_beer-%F0%9F%8D%BA-FFDD00?style=for-the-badge)](https://buymeacoffee.com/yossipardo)
+<a href="https://buymeacoffee.com/yossipardo"><img src="docs/button-beer.svg" height="60" alt="Buy me a beer"></a>
 
 ## Contributing
 
