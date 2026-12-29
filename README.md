@@ -11,20 +11,48 @@ A small animated character that lives on your Windows desktop. Click it (or pres
 
 It thinks with a free brain that runs on your own computer, or with Groq, Claude or GPT if you choose one of those in Settings.
 
+[![Download for Windows](https://img.shields.io/badge/Download-for_Windows-D9582B?style=for-the-badge)](https://github.com/yossi123654/desktop-buddy/releases/latest/download/Desktop-Buddy-Setup.exe) [![Meet Zuzu in your browser](https://img.shields.io/badge/Meet_Zuzu-in_your_browser-3B1A14?style=for-the-badge)](https://huggingface.co/spaces/yossi123654/desktop-buddy)
+
 This is a first working version, built to be read and extended. It is open source, and [contributions are welcome](CONTRIBUTING.md).
 
 <p align="center">
   <img src="docs/screenshot.png" width="400" alt="Zuzu, a small orange character, under its chat bubble. It has set a reminder and answered a question about French.">
 </p>
 
-## Start it
+## Download
 
-You need Windows 10 or 11 and [Node.js](https://nodejs.org) 22.12 or newer. No account or key is needed for the free built-in brain.
+You need Windows 10 or 11.
 
-1. Get the code: `git clone https://github.com/yossi123654/desktop-buddy.git`, or **Code › Download ZIP** on GitHub and extract it.
-2. Double-click `start.bat`. The first run installs everything, which takes a few minutes. (Or in a terminal: `npm install`, then `npm start`.)
+- **[Desktop Buddy](https://github.com/yossi123654/desktop-buddy/releases/latest/download/Desktop-Buddy-Setup.exe)** (197 MB): everything, including the free built-in brain. No account or key needed.
+- **[Desktop Buddy Lite](https://github.com/yossi123654/desktop-buddy/releases/latest/download/Desktop-Buddy-Lite-Setup.exe)** (124 MB): for a smaller computer. It needs a key, and Groq's is free. See [The light version](#the-light-version).
+
+1. Run the installer. It installs for your user only (no admin prompt) and starts the buddy.
+2. The installer is not signed yet, so Windows may say "Windows protected your PC". Choose **More info › Run anyway**. If you would rather check the file first, the [release page](https://github.com/yossi123654/desktop-buddy/releases/latest) lists the SHA-256 of each one.
 3. The character appears at the bottom of the screen. Click it.
-4. It offers to download its free brain, once (2.5 GB). Press **Download**: the progress shows in the bubble, and it answers as soon as the download is done. Or press **Other brains…** to use Groq, Claude or GPT instead (see the next section).
+4. It offers to download its free brain, once (2.5 GB). Press **Download**: the progress shows in the bubble, and it answers as soon as the download is done. Or press **Other brains…** to use Groq, Claude or GPT instead (see [Choose its brain](#choose-its-brain)). Lite has no built-in brain, so it asks for a key.
+
+You can also [build it yourself](#build-it-yourself).
+
+### Good to know
+
+- It installs to `%LOCALAPPDATA%\Programs\desktop-buddy` (Lite to `desktop-buddy-lite`, beside it), with Start menu and desktop shortcuts. What it remembers, your reminders and its settings are kept in `%APPDATA%\desktop-buddy`.
+- To update, download the new installer and run it. It closes the buddy, replaces the program, and keeps your data, your settings and Start with Windows. **Settings › About** shows which version you have.
+- Uninstall it from Settings › Apps. Your data folder stays, in case you install it again.
+
+### The light version
+
+Desktop Buddy Lite is the same Zuzu with the same tools, reminders, memory and morning briefing, without the parts that run big models on your computer.
+
+| | Full | Lite |
+| --- | --- | --- |
+| Installer | 197 MB | 124 MB |
+| On disk | 625 MB, plus about 3 GB of downloaded models if you use them all | 376 MB, nothing more to download |
+| Memory | About 0.5 GB at rest, 1.5 to 1.9 GB once its voice and speech recognition are loaded, and 3.3 GB more for the built-in brain | About 0.5 to 0.7 GB |
+| Brains | Built-in, Groq, Claude, GPT | Groq, Claude, GPT (each needs a key; Groq's is free) |
+| Reads replies aloud | A natural voice for English, Windows voices for the rest | Windows voices |
+| Microphone button, listening for its name | Yes | No. To speak instead of typing, click in the message box and press `Win+H`, Windows' own voice typing |
+
+Lite installs beside the full app, with its own shortcuts and its own **Start with Windows**. The two share the data folder, so your key, memory, reminders and look are the same in both, and only one runs at a time: starting the second opens the first one's bubble. If the full app uses the built-in brain, Lite uses Claude, Groq or GPT instead, whichever has a key, so what you ask goes to that service. The full app's own choice stays as it was.
 
 ## Choose its brain
 
@@ -40,31 +68,6 @@ You need Windows 10 or 11 and [Node.js](https://nodejs.org) 22.12 or newer. No a
 For Groq, Claude and GPT, paste the key in **Settings › General** and press **Save**: it checks the key right away and tells you if something is wrong. Each key is kept in the settings file on your computer and sent only to its own service. A setup that already had a Claude key keeps using Claude until you choose another brain.
 
 **The built-in brain** is Qwen3 4B Instruct (by Alibaba, Apache 2.0 licence), run by [llama.cpp](https://github.com/ggml-org/llama.cpp). The download is checked before it is used, and a download that stops carries on from where it was. It runs on the graphics chip when it can (Vulkan), otherwise on the processor; **Settings › General** shows which. On a laptop with an Intel Iris Xe chip, the first answer after starting takes half a minute to a minute, because the model has to load (it starts when you open the bubble); after that, a short answer takes a few seconds and one that uses a tool 10–20 seconds. **Stop** works at any point, also while it is waking up. It needs about 4 GB of free memory while it runs, and lets go of it after 20 minutes without a question. **Delete from this computer** in Settings removes the download.
-
-### Or install it like an app
-
-`npm run dist` makes an installer, `release\Desktop Buddy Setup 0.4.1.exe` (about 197 MB, without the built-in brain's 2.5 GB, which downloads on first use; the number is the `version` in `package.json`). Run it on any Windows 10 or 11 PC: it installs for your user only (no admin prompt) into `%LOCALAPPDATA%\Programs\desktop-buddy`, adds Start menu and desktop shortcuts, and starts the buddy. Node.js is not needed there.
-
-- The installer is not signed, so Windows SmartScreen says "Windows protected your PC" the first time. Choose **More info › Run anyway**.
-- The first time, it offers the same download (or asks for a key, if you choose another brain). The installed app keeps its settings file in its data folder, `%APPDATA%\desktop-buddy\.env`, not in the project folder.
-- It shares that data folder with the copy started from the project: what it remembers, reminders, the look, the built-in brain and the downloaded voice and speech models. Only one of the two runs at a time; starting the second just opens the first one's bubble. To try a change without quitting the installed app, give the project copy a data folder of its own: in PowerShell, `$env:BUDDY_HOME="$env:TEMP\buddy-test"; npm start`. It then has its own settings file, memory and reminders, and downloads the voice and speech models again when it needs them.
-- To update, run a newer installer. It closes the buddy, replaces the program, and keeps your data, your settings and Start with Windows. **Settings › About** shows which version you have.
-- Uninstall it from Settings › Apps. Your data folder stays, in case you install it again.
-
-### The light version
-
-`npm run dist:lite` makes a smaller app, **Desktop Buddy Lite**: `release\lite\Desktop Buddy Lite Setup 0.4.1.exe`. It is the same Zuzu with the same tools, reminders, memory and morning briefing, without the parts that run big models on your computer.
-
-| | Full | Lite |
-| --- | --- | --- |
-| Installer | 197 MB | 124 MB |
-| On disk | 625 MB, plus about 3 GB of downloaded models if you use them all | 376 MB, nothing more to download |
-| Memory | About 0.5 GB at rest, 1.5 to 1.9 GB once its voice and speech recognition are loaded, and 3.3 GB more for the built-in brain | About 0.5 to 0.7 GB |
-| Brains | Built-in, Groq, Claude, GPT | Groq, Claude, GPT (each needs a key; Groq's is free) |
-| Reads replies aloud | A natural voice for English, Windows voices for the rest | Windows voices |
-| Microphone button, listening for its name | Yes | No. To speak instead of typing, click in the message box and press `Win+H`, Windows' own voice typing |
-
-Lite installs beside the full app, with its own shortcuts and its own **Start with Windows**. The two share the data folder, so your key, memory, reminders and look are the same in both, and only one runs at a time: starting the second opens the first one's bubble. If the full app uses the built-in brain, Lite uses Claude, Groq or GPT instead, whichever has a key, so what you ask goes to that service. The full app's own choice stays as it was.
 
 ## Use it
 
@@ -185,6 +188,17 @@ Changes take effect right away. The window can replace your API keys but never s
 
 The settings are saved in `.env` (created on first start from `.env.example`) and `choices.json`. You can still edit `.env` by hand: those changes apply on the next message, and the shortcuts on the next start. **About** shows which `.env` is in use: the one in the project folder for the copy started with `start.bat`, `%APPDATA%\desktop-buddy\.env` for the installed app.
 
+## Build it yourself
+
+You need Windows 10 or 11 and [Node.js](https://nodejs.org) 22.12 or newer.
+
+1. Get the code: `git clone https://github.com/yossi123654/desktop-buddy.git`, or **Code › Download ZIP** on GitHub and extract it.
+2. Double-click `start.bat`. The first run installs everything, which takes a few minutes. (Or in a terminal: `npm install`, then `npm start`.)
+
+`npm run dist` makes the installer, `release\Desktop Buddy Setup 0.4.1.exe`, and `npm run dist:lite` makes the one for Lite, `release\lite\Desktop Buddy Lite Setup 0.4.1.exe`. The number is the `version` in `package.json`.
+
+The copy started from the project keeps its settings file in the project folder. It shares the data folder with the installed app: what it remembers, reminders, the look, the built-in brain and the downloaded voice and speech models. Only one of the two runs at a time; starting the second just opens the first one's bubble. To try a change without quitting the installed app, give the project copy a data folder of its own: in PowerShell, `$env:BUDDY_HOME="$env:TEMP\buddy-test"; npm start`. It then has its own settings file, memory and reminders, and downloads the voice and speech models again when it needs them.
+
 ## How the code is laid out
 
 ```
@@ -214,6 +228,7 @@ src/
     settings.html/.css/.ts  the settings window
   shared/types.ts        messages that cross between processes
 build/installer.nsh      an extra step for the installer (see "build" in package.json)
+huggingface/             the web page where you can meet Zuzu in your browser
 ```
 
 ### Add a tool
@@ -238,7 +253,7 @@ The character is the SVG in `src/renderer/pet.html`. Its states are CSS classes 
 ## Not in this version yet
 
 - Clicking and typing inside other apps.
-- A signed installer and automatic updates. For a new version, build the installer again and run it; it replaces the old one and keeps your data.
+- A signed installer and automatic updates. For a new version, download the new installer and run it; it replaces the old one and keeps your data.
 
 ## Buy me a beer
 
